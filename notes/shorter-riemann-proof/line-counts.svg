@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="201" viewBox="0 0 320 201">
+<title>Lean source lines by edition</title>
+<desc>Logarithmic dot plot. Both measures fall sharply from the original to the readable and compact editions.</desc>
+<rect width="320" height="201" fill="#f7f7f5"/>
+<g font-family="DM Mono, monospace" font-size="12" fill="#151518">
+<circle cx="13" cy="18" r="4" fill="#151518"/>
+<text x="24" y="22">All lines</text>
+<rect x="135" y="14" width="8" height="8" fill="#2d4f93" transform="rotate(45 139 18)"/>
+<text x="151" y="22">Code only</text>
+<path d="M103.26 36V148" stroke="#cfd1d6"/>
+<text x="103.26" y="166" text-anchor="middle">100k</text>
+<path d="M190.50 36V148" stroke="#cfd1d6"/>
+<text x="190.50" y="166" text-anchor="middle">1M</text>
+<path d="M277.74 36V148" stroke="#cfd1d6"/>
+<text x="277.74" y="166" text-anchor="middle">10M</text>
+<text x="8" y="59">Original</text>
+<path d="M77 55H304" stroke="#cfd1d6"/>
+<circle cx="298.67" cy="50" r="4" fill="#151518"/>
+<rect x="290.42" y="56" width="8" height="8" fill="#2d4f93" transform="rotate(45 294.42 60)"/>
+<text x="8" y="97">Readable</text>
+<path d="M77 93H304" stroke="#cfd1d6"/>
+<circle cx="162.46" cy="88" r="4" fill="#151518"/>
+<rect x="140.87" y="94" width="8" height="8" fill="#2d4f93" transform="rotate(45 144.87 98)"/>
+<text x="8" y="135">Compact</text>
+<path d="M77 131H304" stroke="#cfd1d6"/>
+<circle cx="107.83" cy="126" r="4" fill="#151518"/>
+<rect x="88.94" y="132" width="8" height="8" fill="#2d4f93" transform="rotate(45 92.94 136)"/>
+<text x="190" y="189" text-anchor="middle">Lean source lines · log scale</text>
+</g>
+</svg>
