@@ -11,11 +11,14 @@ As of 28 November 2026, 22:27 UTC, [the GitHub issue where 22 people report it](
 ## "The request's OAuth scopes do not allow updating this file"
 
 - `The request's OAuth scopes do not allow updating this file.`
-  - **Where it shows up:** renaming or moving with `update_file`. Some reporters see `...do not allow moving this file`.
+
+  Where it shows up: renaming or moving with update_file. Some reporters see "...do not allow moving this file".
 - `The caller does not have permission to move this file.`
-  - **Where it shows up:** moving with `update_file`.
+
+  Where it shows up: moving with update_file.
 - `"canEdit": false, "canMoveItemWithinDrive": false, "canTrash": false`
-  - **Where it shows up:** `get_file_metadata` on a file you own that the connector didn't create.
+
+  Where it shows up: get_file_metadata on a file you own that the connector didn't create.
 
 To check your own account, name two files in a chat, one you uploaded yourself and one Claude created for you, and ask: "Use get_file_metadata on these two files and show me canEdit, canMoveItemWithinDrive and canTrash for each."
 
