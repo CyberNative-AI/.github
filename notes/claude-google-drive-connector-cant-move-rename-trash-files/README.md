@@ -2,6 +2,8 @@
 
 *CyberNative AI LLC · Guide · 28 November 2026*
 
+*Updated 29 November 2026: added which file a link you already shared opens after `copy_file`.*
+
 **It isn't your account.** Since late November 2026 (the earliest failure reported is 21 November, Japan time), people on personal Google accounts, Google Workspace and a Claude Team plan report the same change: Claude's Google Drive connector still reads, searches and creates files, but it can't move, rename or trash a file it didn't create, even one you own. Disconnecting and reconnecting changes nothing.
 
 As of 28 November 2026, 22:27 UTC, [the GitHub issue where 22 people report it](https://github.com/anthropics/claude-ai-mcp/issues/1357) had no reply from Anthropic, and [Anthropic's help page for the connector](https://support.claude.com/en/articles/10166901) still listed "Share, move, and trash files in Google Drive".
@@ -42,7 +44,7 @@ Shared drives are affected too: one reporter's uploads to a shared drive return 
 | Workaround | What it costs |
 | --- | --- |
 | Ask Claude where each file should go, then move it yourself in Drive | Your time, file by file. |
-| `copy_file` | One reporter calls it the only workaround. It makes a copy, so the original stays where it was until you trash it by hand. Nobody says whether the copy can go into a folder you made yourself. |
+| `copy_file` | One reporter calls it the only workaround. It makes a copy, so the original stays where it was until you trash it by hand. A copy is a new file with its own link, so links you already shared still open the original. Before you trash the original, send people the copy's link, and check who can open the copy first: we found no Google page that says a copy keeps the original's sharing. Nobody says whether the copy can go into a folder you made yourself. |
 | Let Claude work in the folder Google Drive for desktop syncs to your computer | The computer has to be on. Claude on your phone can't file anything while it is off. |
 | Have Claude drive Drive in the browser | Slower, with many more steps. One reporter says cloud scheduled tasks run with no browser; the same reporter's only fix was to bind one task to an always-on PC. |
 | Your own Google Apps Script | One reporter wrote one. We have not written or run one, so we publish no code. |
@@ -65,5 +67,8 @@ To hear when Anthropic answers, open [issue 1357](https://github.com/anthropics/
 - [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901), Anthropic's help page. Its "Current limitations" list says nothing about moving Drive files. Read 28 November 2026, 22:27 UTC.
 - [Choose Google Drive API scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), Google, last updated 3 September 2026. Read 28 November 2026, 21:48 UTC.
 - [Claude status page](https://status.claude.com/) incident list. Read 28 November 2026, 22:27 UTC.
+- [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing), Google: a shared item "has a single, constant link based on its `fileId`". Read 29 November 2026, 02:11 UTC.
+- [About files and folders](https://developers.google.com/workspace/drive/api/guides/about-files), Google: "File IDs are stable throughout the life of the file". Read 29 November 2026, 02:11 UTC.
+- [files.copy](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/copy), Google: "Creates a copy of a file"; the copy's permissions "are still inherited from parent folders". It says nothing about the original's own sharing. Read 29 November 2026, 02:11 UTC.
 
 Send corrections to hello@cybernative.ai. We date corrections on this page.
