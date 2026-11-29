@@ -44,7 +44,7 @@ Shared drives are affected too: one reporter's uploads to a shared drive return 
 | Workaround | What it costs |
 | --- | --- |
 | Ask Claude where each file should go, then move it yourself in Drive | Your time, file by file. |
-| `copy_file` | One reporter calls it the only workaround. It makes a copy, so the original stays where it was until you trash it by hand. A copy is a new file with its own link, so links you already shared still open the original. Before you trash the original, send people the copy's link, and check who can open the copy first: we found no Google page that says a copy keeps the original's sharing. Nobody says whether the copy can go into a folder you made yourself. |
+| `copy_file` | One reporter calls it the only workaround. It makes a copy, so the original stays where it was until you trash it by hand. A copy is a new file with its own link, so links you already shared still open the original. Google's Drive API guide says a copy's sharing is independent of the original's: the original's sharing settings aren't carried over, and a copy made in a shared folder takes that folder's access. We have not run the connector's `copy_file` to see this for ourselves. Before you trash the original, share the copy with the people who need it and send them its link. Nobody says whether the copy can go into a folder you made yourself. |
 | Let Claude work in the folder Google Drive for desktop syncs to your computer | The computer has to be on. Claude on your phone can't file anything while it is off. |
 | Have Claude drive Drive in the browser | Slower, with many more steps. One reporter says cloud scheduled tasks run with no browser; the same reporter's only fix was to bind one task to an always-on PC. |
 | Your own Google Apps Script | One reporter wrote one. We have not written or run one, so we publish no code. |
@@ -70,5 +70,6 @@ To hear when Anthropic answers, open [issue 1357](https://github.com/anthropics/
 - [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing), Google: a shared item "has a single, constant link based on its `fileId`". Read 29 November 2026, 02:11 UTC.
 - [About files and folders](https://developers.google.com/workspace/drive/api/guides/about-files), Google: "File IDs are stable throughout the life of the file". Read 29 November 2026, 02:11 UTC.
 - [files.copy](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/copy), Google: "Creates a copy of a file"; the copy's permissions "are still inherited from parent folders". It says nothing about the original's own sharing. Read 29 November 2026, 02:11 UTC.
+- [Create and manage files](https://developers.google.com/workspace/drive/api/guides/create-file#limits_and_considerations), Google, last updated 4 September 2026: "The new file's Access Control Lists (ACLs) are independent of the source file's ACLs." and "No other sharing settings from the source file are replicated." Read 29 November 2026, 02:50 UTC.
 
 Send corrections to hello@cybernative.ai. We date corrections on this page.
