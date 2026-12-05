@@ -8,7 +8,7 @@ Run this in your app's directory:
 grep -E '^    (eventmachine|thin|kostya-sigar|yajl-ruby|hiredis|therubyracer|ffi-yajl|debase|cbor|timfel-krb5-auth|ruby-debug-ide|atomic|bson_ext|iconv|hpricot|rblineprof|zookeeper|numo-narray|ruby-stemmer|panko_serializer|algorithms) \(' Gemfile.lock
 ```
 
-Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05) and panko_serializer 1.0.0 (released 2026-11-06) are not affected ([Update](#update-2026-11-06)).
+Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) are not affected ([Update](#update-2026-11-06), [Update](#update-2026-12-05)).
 
 Ruby 4.1.0 has no announced release date. Ruby usually ships its new version on December 25.
 
@@ -25,7 +25,7 @@ Rank is all-time downloads among all gems, from [ecosyste.ms](https://packages.e
 | eventmachine 1.2.7 | 163 | install | **yes, not released** |
 | thin 2.0.1 | 271 | install (eventmachine, and its own parser) | **yes, not released**; repository archived ([Update](#update-2026-11-07)) |
 | kostya-sigar 2.0.11 | 496 | install* | no; fix proposed ([Update](#update-2026-11-08)) |
-| yajl-ruby 1.4.3 | 503 | install* | **yes, not released** |
+| yajl-ruby 1.4.3 | 503 | install* | **yes, released in 1.4.4** (2026-12-02, see [Update](#update-2026-12-05)) |
 | hiredis 0.6.3 | 698 | install | no |
 | therubyracer 0.12.3 | 909 | install | no; repository archived ([Update](#update-2026-11-07)) |
 | ffi-yajl 3.0.1 | 934 | install | no; fix proposed ([Update](#update-2026-11-08)) |
@@ -48,18 +48,19 @@ Rank is all-time downloads among all gems, from [ecosyste.ms](https://packages.e
 
 ## What to do
 
-**Fixed but not released: eventmachine, thin, yajl-ruby, iconv.** The last eventmachine release, 1.2.7, is from May 2018. On 2026-11-02 an eventmachine maintainer answered our release request: "Yes, please use the master branch for now. A release is long overdue." ([eventmachine/eventmachine#1032](https://github.com/eventmachine/eventmachine/issues/1032#issuecomment-6587148394)). These Gemfile lines pin the commits we tested; each one installed and ran on 4.1.0-preview1 and on 4.0.7:
+**Fixed but not released: eventmachine, thin, iconv.** The last eventmachine release, 1.2.7, is from May 2018. On 2026-11-02 an eventmachine maintainer answered our release request: "Yes, please use the master branch for now. A release is long overdue." ([eventmachine/eventmachine#1032](https://github.com/eventmachine/eventmachine/issues/1032#issuecomment-6587148394)). These Gemfile lines pin the commits we tested; each one installed and ran on 4.1.0-preview1 and on 4.0.7:
 
 ```ruby
 gem "eventmachine", git: "https://github.com/eventmachine/eventmachine.git", ref: "e4f55083c576148e97c50cfdb6714b32eff224f6"
 gem "thin", git: "https://github.com/macournoyer/thin.git", ref: "e7886a9bca2742586da74e06fffdd2093cc3a397"
-gem "yajl-ruby", git: "https://github.com/brianmario/yajl-ruby.git", ref: "6501652d113557d976676134056aa983e7863020"
 gem "iconv", git: "https://github.com/ruby/iconv.git", ref: "883f7a2815303ae6dd52495f01fc8d934e8b8c73"
 ```
 
-thin needs both lines: thin 2.0.1 with eventmachine pinned still fails in thin's own parser. A git pin is a stopgap. It installs unreleased code, needs `git` at install time and stops tracking rubygems.org releases, so review the changes since the last release and switch back once a release ships. thin is not expected to ship one: its repository was archived on 2026-07-15, and its README says Thin is no longer maintained and points to [Falcon](https://github.com/socketry/falcon). Treat the thin pin as a bridge while you move to another server. yajl-ruby has an open request for a release: [brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233).
+thin needs both lines: thin 2.0.1 with eventmachine pinned still fails in thin's own parser. A git pin is a stopgap. It installs unreleased code, needs `git` at install time and stops tracking rubygems.org releases, so review the changes since the last release and switch back once a release ships. thin is not expected to ship one: its repository was archived on 2026-07-15, and its README says Thin is no longer maintained and points to [Falcon](https://github.com/socketry/falcon). Treat the thin pin as a bridge while you move to another server.
 
 iconv's fix was merged in January 2026, after its last release, 1.1.1 (December 2025).
+
+**yajl-ruby: upgrade to 1.4.4.** It was released on 2026-12-02. Its C extension is byte-for-byte the code at commit `6501652d`, which we pinned and tested here before the release. `gem "yajl-ruby", "1.4.4"` compiled, loaded and round-tripped a test value with Bundler on 4.1.0-preview1 and on 4.0.7. If you used our earlier git pin, replace it with the release. The maintainer who released it added: "Really everyone should use `json` instead" ([brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233#issuecomment-7361557800)).
 
 **panko_serializer: upgrade to 1.0.0.** It was released on 2026-11-06 and no longer has a C extension. `gem "panko_serializer", "1.0.0"` installed, loaded and serialized a test object with Bundler on 4.1.0-preview1 and on 4.0.7. It is a new major version, so read its [release notes](https://github.com/yosiat/panko_serializer/releases/tag/v1.0.0) before you upgrade. If you used our earlier git pin to commit `9267e19d`, replace it with the release.
 
@@ -71,7 +72,7 @@ iconv's fix was merged in January 2026, after its last release, 1.1.1 (December 
 
 **Fix proposed, not merged: kostya-sigar, ffi-yajl, debase, algorithms.** We sent each project a port to the typed data API, tested on 4.1.0-preview1 and 4.0.7 ([Update](#update-2026-11-08)). Until a maintainer merges and releases it, the gem from rubygems.org still fails on 4.1. Follow the thread for your gem: [chef/ffi-yajl#147](https://github.com/chef/ffi-yajl/pull/147), [kanwei/algorithms#63](https://github.com/kanwei/algorithms/pull/63), [kostya/sigar#17](https://github.com/kostya/sigar/issues/17), [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114). ruby-debug-ide installs debase, so it waits on the debase fix.
 
-**The rest.** None of the others has a newer release on rubygems.org as of 2026-11-06. Ask the maintainer, replace the gem, or plan to stay on Ruby 4.0 until it is fixed.
+**The rest.** None of the others has a newer release on rubygems.org as of 2026-12-05. Ask the maintainer, replace the gem, or plan to stay on Ruby 4.0 until it is fixed.
 
 ## Failures `bundle install` will not show
 
@@ -163,6 +164,12 @@ For four of the gems marked "no", we sent the maintainers a fix that moves the e
 - debase: issue [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114), which describes the fix and offers a pull request. debase has a second problem on 4.1: `gem install debase` picks debase-ruby_core_source 4.0.1, which has no 4.1 headers, because the 4.1 headers are only in the prerelease 4.1.0.preview1. Installing that prerelease first (`gem install debase-ruby_core_source --pre`) gets past that step; debase 0.2.9 then fails on the removed APIs. Our fix also covers a renamed field, `rb_control_frame_t.iseq` to `_iseq`. Ruby's own `vm_core.h` says `_iseq` may be stale for ZJIT frames, so under `--zjit` the proposed fix may report an incorrect stack count.
 
 As of 2026-11-08 none of the four is merged, so the "no" in the table still describes each repository's default branch.
+
+## Update, 2026-12-05
+
+yajl-ruby released 1.4.4 on 2026-12-02 and closed the release request, [brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233). Compared with our pin at `6501652d`, tag `1.4.4` changes only CI settings and the version number. In the gem from rubygems.org, `ext/` is identical to that commit and contains none of the removed names. On the same two images, with Bundler, 1.4.4 compiled, loaded and round-tripped a small hash on 4.1.0-preview1 and on 4.0.7, and its shared object has no undefined symbol from our list of removed names; 1.4.3, built on 4.0.7, has one, `rb_data_object_zalloc` ([`reproduce/src/yajl_ruby_1_4_4.sh`](reproduce/src/yajl_ruby_1_4_4.sh)).
+
+Of the 21 gems, three are now fixed but not released (eventmachine, thin, iconv) and three have released fixes (cbor, panko_serializer, yajl-ruby). On 2026-12-05 none of the other 15 had a release newer than the one we tested. The table above still shows what we measured on 2026-10-21, with the fix column brought up to date.
 
 More dated breaking changes across languages and platforms, with a weekly email: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
 

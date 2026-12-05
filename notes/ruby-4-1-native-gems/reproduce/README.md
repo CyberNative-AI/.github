@@ -94,6 +94,10 @@ On both Rubies it printed `INSTALL rc=0`, `REQUIRE_RUN rc=0`, `PANKO 1.0.0 exten
 
 `src/cbor_0_6_1_1.sh` does the same for `cbor` 0.6.1.1 with a round trip of a small hash, and then counts the undefined symbols of its shared object that appear in `data/removed.txt`. Run it with the same loop, replacing the script name. On both Rubies it printed `INSTALL rc=0`, `REQUIRE_RUN rc=0`, `CBOR 0.6.1.1 bytes=12 roundtrip=true` and `REMOVED_UNDEFINED 0` (2026-11-06). As a check of the count, the same script with 0.5.10.3 on 4.0.7 printed `REMOVED_UNDEFINED 1`. Results are in `work/C0611-<arm>/`.
 
+## 7. Update 2026-12-05: yajl-ruby 1.4.4
+
+`src/yajl_ruby_1_4_4.sh` bundles the released `yajl-ruby` 1.4.4, requires it as `yajl`, encodes and parses a small hash, and then counts the undefined symbols of its shared object that appear in `data/removed.txt`. If the install, the `require`, the shared object, `data/removed.txt` or `nm` fails, it prints `NOT_COUNTED` with the reason and exits 1 instead of printing a count. Run it with the loop in section 6, replacing the script name. `YAJL_V` selects another version. On 2026-12-05, 1.4.4 printed `INSTALL rc=0`, `REQUIRE_RUN rc=0` and `REMOVED_UNDEFINED 0` on both images; 1.4.3 on 4.0.7 printed `REMOVED_UNDEFINED 1` (`rb_data_object_zalloc`). Results are in `work/Y144-<arm>/` (`work/Y143-A40/` for the check).
+
 ## Licence
 
 The MIT licence in `LICENSE` covers the scripts, the control extensions and the documentation in this folder, which CyberNative AI LLC wrote. It does not cover the ecosyste.ms data below.
