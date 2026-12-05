@@ -1,5 +1,13 @@
 # 13 of 15 popular TLS server images already negotiate post-quantum key exchange. Pomerium and `kong:latest` do not
 
+**Correction, 6 December 2026.** The "Check your own server" section, and the 5 December correction below, said that only
+the `Negotiated TLS1.3 group: X25519MLKEM768` line counts, whatever the exit status. That is wrong: OpenSSL can print
+that line when no key exchange happened. In our OpenSSL 3.5.5 test, a local server that chose X25519MLKEM768 and sent an
+empty key share made the client print the line, then `New, (NONE), Cipher is (NONE)`, a `length mismatch` error and exit
+status 1. The check now counts a server only when the command also exits with status 0. If you read a result from the
+earlier wording as a pass, run the check again. The image test and its results are unchanged: in our second run, which
+covered every image, each client output with the group line also shows a cipher suite and exit status 0.
+
 **Correction, 5 December 2026.** The "Check your own server" section said that a server without hybrid PQ key
 exchange fails the handshake with `alert handshake failure`. That is not always so. In our OpenSSL 3.5.5 test, a
 TLS 1.2-only server with an RSA certificate connected over TLS 1.2, without a handshake alert and without a
@@ -87,10 +95,16 @@ With a client that has OpenSSL 3.5 or newer (`openssl version`):
 openssl s_client -connect example.com:443 -groups X25519MLKEM768 </dev/null
 ```
 
-`Negotiated TLS1.3 group: X25519MLKEM768` in the output means the server does hybrid PQ key exchange. Only that line
-counts, whatever the exit status, protocol or alert. Some servers reject this handshake. Others can complete it
-without that line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected over TLS 1.2.
-(Corrected 5 December 2026.)
+The server does hybrid PQ key exchange when two things are both true: the output says
+`Negotiated TLS1.3 group: X25519MLKEM768`, and the command exited with status 0 (in bash, `echo $?` straight after it
+prints `0`). A completed handshake also prints `New, TLSv1.3, Cipher is` and a suite name. The group line alone does not
+count. OpenSSL 3.5.5 records the group the server chose before it checks the server's key share, so a broken server can
+produce the line without a key exchange: our local test server that chose X25519MLKEM768 and sent an empty key share
+made the client print that line, then `New, (NONE), Cipher is (NONE)`, a `length mismatch` error and exit status 1. A
+cipher line alone does not count either: when the test server sent a full-length key share with nothing behind it,
+the client printed a real suite and still exited with status 1. Some servers reject this handshake. Others can
+complete it without the group line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected
+over TLS 1.2. (Corrected 5 and 6 December 2026.)
 
 ## Run it yourself
 
