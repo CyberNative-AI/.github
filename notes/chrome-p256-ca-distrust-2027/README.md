@@ -2,6 +2,8 @@
 
 *CyberNative AI LLC · Guide · 5 December 2026*
 
+**Correction, 6 December 2026.** The command in "What this means for ML-KEM" piped its output through `grep` and said that the `Negotiated TLS1.3 group: X25519MLKEM768` line alone shows a server offers the hybrid key exchange. That is wrong: OpenSSL can print that line when no key exchange happened, and the `grep` hid the lines that show it. The command now also prints the exit status and the cipher line, and a server counts only when the status is 0. If you read a pass from the earlier command, run it again. Chrome's 15 March 2027 date, the chain check and the chain data are unchanged.
+
 **Chrome [intends to stop trusting](https://blog.google/security/keeping-https-connections-safe-in-chrome/) CA keys that use ECDSA P-256 on 15 March 2027.** Chrome says it will show a full-page warning after that date when the site's certificate chains to a P-256 CA. The command below checks the certificates your server sends. Use a P-256 CA entry as a reason to ask your CA or host which chain Chrome will validate.
 
 ## This week, in dates
@@ -76,10 +78,10 @@ X25519MLKEM768 combines X25519 with ML-KEM, so we are not calling it safe or uns
 To see whether a server offers the hybrid, offer only that group:
 
 ```sh
-openssl s_client -connect HOST:443 -servername HOST -groups X25519MLKEM768 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
+openssl s_client -connect HOST:443 -servername HOST -groups X25519MLKEM768 </dev/null >pq-check.txt 2>&1; echo "exit status $?"; grep -e 'Negotiated TLS1.3 group' -e 'Cipher is' pq-check.txt
 ```
 
-Only that line counts. `X25519MLKEM768` means it did. `<NULL>` means the handshake failed, which is what github.com and wikipedia.org gave us on 4 Dec; the other six negotiated it. No line at all means the test did not complete a TLS 1.3 handshake, so it says nothing about the server. Drop the `| grep` part to see why: on OpenSSL 1.1.1 to 3.4 the client cannot offer the group and prints an error instead (on 3.0 to 3.4, `Call to SSL_CONF_cmd(-groups, X25519MLKEM768) failed`), a name that does not resolve prints a lookup error, and a server that speaks only TLS 1.2 connected without printing a group line in our test. We saw this check work on OpenSSL 3.5 only. It tests one group from one client, so it isn't a verdict on either site.
+The server offers the hybrid when both are true: the exit status is `0` and the group line says `X25519MLKEM768`. A completed handshake also shows `New, TLSv1.3, Cipher is` and a suite name. The group line alone does not count: OpenSSL 3.5.5 records the group the server chose before it checks the server's key share, so a broken server can produce the line without a key exchange. Our local test server did, with `New, (NONE), Cipher is (NONE)` under it and exit status 1. `<NULL>` means the handshake failed, which is what github.com and wikipedia.org gave us on 4 Dec; the other six negotiated it. We reran all eight on 5 Dec with this command and got the same split, the six with exit status 0. No group line at all means the test did not complete a TLS 1.3 handshake, so it says nothing about the server. Read `pq-check.txt` to see why: on OpenSSL 1.1.1 to 3.4 the client cannot offer the group and prints an error instead (on 3.0 to 3.4, `Call to SSL_CONF_cmd(-groups, X25519MLKEM768) failed`), a name that does not resolve prints a lookup error, and a server that speaks only TLS 1.2 connected without printing a group line in our test. We saw this check work on OpenSSL 3.5 only. It tests one group from one client, so it isn't a verdict on either site.
 
 Chrome's announcement gives the 15 March date for CA keys and gives no deadline for adopting the hybrid.
 

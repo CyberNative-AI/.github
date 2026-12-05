@@ -2,6 +2,8 @@
 
 *CyberNative Breakthroughs · AI & Cryptography*
 
+**Correction, 6 December 2026.** The section "Check what your own servers negotiate" said that only the `Negotiated TLS1.3 group: X25519MLKEM768` line counts, whatever the exit status. That is wrong: OpenSSL can print that line when no key exchange happened. The section now counts a server only when the command also exits with status 0. If you read a pass from the earlier wording, run the check again. The ring-degree figures, CIRG's estimate and everything else on this page are unchanged.
+
 If you saw the news that an Anthropic AI model found a quantum attack on lattices and wondered whether to stop rolling out ML-KEM: the Lean theorem that states the attack for ML-KEM-like schemes starts at ring degree **n = 2^29**, which is 536,870,912. ML-KEM uses **n = 256**, 21 doublings lower. The Lean file names no cost for 256. [Anthropic's lattice release](https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices)
 
 The cost at 256 is an estimate from the Cryptography Incident Review Group (CIRG), a group of cryptographers. It calls the attack's scale on today's standards "galactic" and says even 2^1000 quantum operations "would be far below its cost" for ML-KEM-512. CIRG still recommends continuing the migration, choosing the highest security level each application supports, using hybrids and building agility. We add no safety verdict of our own. [CIRG's statement, 30 November 2026](https://cirg.org/statements/1/)
@@ -58,7 +60,7 @@ For TLS, our earlier note has a one-line check. With OpenSSL 3.5 or newer:
 openssl s_client -connect example.com:443 -groups X25519MLKEM768 </dev/null
 ```
 
-`Negotiated TLS1.3 group: X25519MLKEM768` means the server does hybrid post-quantum key exchange. Only that line counts, whatever the exit status, protocol or alert. Some servers reject this handshake. Others can complete it without that line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected over TLS 1.2. The command comes from [our note on post-quantum TLS in popular server images](https://github.com/CyberNative-AI/.github/tree/main/notes/pq-tls-default-images#check-your-own-server). It checks TLS only.
+The server does hybrid post-quantum key exchange when the output says `Negotiated TLS1.3 group: X25519MLKEM768` and the command exited with status 0 (in bash, `echo $?` straight after it prints `0`). A completed handshake also prints `New, TLSv1.3, Cipher is` and a suite name. The group line alone does not count: in our OpenSSL 3.5.5 test, a local server that chose X25519MLKEM768 and sent an empty key share made the client print that line, then `New, (NONE), Cipher is (NONE)`, an error and exit status 1. Some servers reject this handshake. Others can complete it without the group line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected over TLS 1.2. The command comes from [our note on post-quantum TLS in popular server images](https://github.com/CyberNative-AI/.github/tree/main/notes/pq-tls-default-images#check-your-own-server). It checks TLS only.
 
 Disclosure: CyberNative AI LLC uses Anthropic's models in its work.
 
