@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 732" width="880" height="732" role="img" aria-labelledby="t d" font-family="DM Sans, Arial, sans-serif">
+<title id="t">Certificate chains served by 8 sites we checked on 4 Dec 2026, with P-256 CA keys marked</title>
+<desc id="d">Four of the 8 sites send a CA certificate with a P-256 key: cloudflare.com, example.com, github.com, www.google.com. The other four send P-384 or RSA-2048 CA keys. Chrome intends to stop trusting P-256 CA keys on 15 March 2027.</desc>
+<rect width="880" height="732" fill="#f7f7f5"/>
+<text x="24" y="36" font-size="20" font-weight="600" fill="#151518">4 of the 8 sites we checked on 4 Dec send a P-256 CA key</text>
+<line x1="24" y1="70" x2="856" y2="70" stroke="#151518" stroke-width="1.6"/>
+<circle cx="29" cy="70" r="5" fill="#151518" stroke="#151518" stroke-width="1.6"/>
+<text x="24" y="96" font-family="DM Mono, Courier New, monospace" font-size="13" font-weight="500" fill="#151518">1–2 Dec</text>
+<text x="24" y="114" font-size="13" fill="#151518">NSA advisory</text>
+<circle cx="225" cy="70" r="5" fill="#151518" stroke="#151518" stroke-width="1.6"/>
+<text x="220" y="96" font-family="DM Mono, Courier New, monospace" font-size="13" font-weight="500" fill="#151518">2 Dec</text>
+<text x="220" y="114" font-size="13" fill="#151518">Joint industry statement</text>
+<circle cx="445" cy="70" r="5" fill="#151518" stroke="#151518" stroke-width="1.6"/>
+<text x="440" y="96" font-family="DM Mono, Courier New, monospace" font-size="13" font-weight="500" fill="#151518">3 Dec</text>
+<text x="440" y="114" font-size="13" fill="#151518">Chrome announces</text>
+<circle cx="645" cy="70" r="5" fill="#9a3b16" stroke="#151518" stroke-width="1.6"/>
+<text x="640" y="96" font-family="DM Mono, Courier New, monospace" font-size="13" font-weight="500" fill="#9a3b16">15 Mar 2027</text>
+<text x="640" y="114" font-size="13" fill="#9a3b16">Chrome intends to stop trusting</text><text x="640" y="130" font-size="13" fill="#9a3b16">P-256 CA keys</text>
+<text x="206" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Server (entry 0)</text>
+<text x="366" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Entry 1</text>
+<text x="526" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Entry 2</text>
+<text x="686" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Entry 3</text>
+<text x="24" y="200.0" font-size="15" font-weight="600" fill="#151518">example.com</text>
+<g><title>example.com entry 0: example.com, P-256</title>
+<rect x="206" y="172" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="191" font-size="12" fill="#151518">example.com</text>
+<text x="214" y="209" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="195.0" x2="366" y2="195.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>example.com entry 1: Cloudflare TLS Issuing ECC CA 3, P-256 (P-256 CA key)</title>
+<rect x="366" y="172" width="150" height="46" rx="3" fill="#2d4f93" stroke="#151518" stroke-width="3"/>
+<text x="374" y="191" font-size="12" fill="#ffffff">CF Issuing ECC CA 3</text>
+<text x="374" y="209" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#ffffff">P-256  CA</text></g>
+<line x1="516" y1="195.0" x2="526" y2="195.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>example.com entry 2: SSL.com TLS Transit ECC CA R2, P-384</title>
+<rect x="526" y="172" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="191" font-size="12" fill="#151518">SSL.com Transit R2</text>
+<text x="534" y="209" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="676" y1="195.0" x2="686" y2="195.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>example.com entry 3: SSL.com TLS ECC Root CA 2022, P-384</title>
+<rect x="686" y="172" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="694" y="191" font-size="12" fill="#151518">SSL.com ECC Root</text>
+<text x="694" y="209" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="262.0" font-size="15" font-weight="600" fill="#151518">cloudflare.com</text>
+<g><title>cloudflare.com entry 0: cloudflare.com, P-256</title>
+<rect x="206" y="234" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="253" font-size="12" fill="#151518">cloudflare.com</text>
+<text x="214" y="271" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="257.0" x2="366" y2="257.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>cloudflare.com entry 1: WE1, P-256 (P-256 CA key)</title>
+<rect x="366" y="234" width="150" height="46" rx="3" fill="#2d4f93" stroke="#151518" stroke-width="3"/>
+<text x="374" y="253" font-size="12" fill="#ffffff">WE1</text>
+<text x="374" y="271" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#ffffff">P-256  CA</text></g>
+<line x1="516" y1="257.0" x2="526" y2="257.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>cloudflare.com entry 2: GTS Root R4, P-384</title>
+<rect x="526" y="234" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="253" font-size="12" fill="#151518">GTS Root R4</text>
+<text x="534" y="271" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="324.0" font-size="15" font-weight="600" fill="#151518">github.com</text>
+<g><title>github.com entry 0: github.com, P-256</title>
+<rect x="206" y="296" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="315" font-size="12" fill="#151518">github.com</text>
+<text x="214" y="333" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="319.0" x2="366" y2="319.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>github.com entry 1: Sectigo Public Server Authentication CA DV E36, P-256 (P-256 CA key)</title>
+<rect x="366" y="296" width="150" height="46" rx="3" fill="#2d4f93" stroke="#151518" stroke-width="3"/>
+<text x="374" y="315" font-size="12" fill="#ffffff">Sectigo DV E36</text>
+<text x="374" y="333" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#ffffff">P-256  CA</text></g>
+<line x1="516" y1="319.0" x2="526" y2="319.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>github.com entry 2: Sectigo Public Server Authentication Root E46, P-384</title>
+<rect x="526" y="296" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="315" font-size="12" fill="#151518">Sectigo Root E46</text>
+<text x="534" y="333" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="386.0" font-size="15" font-weight="600" fill="#151518">news.ycombinator.com</text>
+<g><title>news.ycombinator.com entry 0: news.ycombinator.com, P-256</title>
+<rect x="206" y="358" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="377" font-size="12" fill="#151518">news.ycombinator.com</text>
+<text x="214" y="395" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="381.0" x2="366" y2="381.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>news.ycombinator.com entry 1: YE1, P-384</title>
+<rect x="366" y="358" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="374" y="377" font-size="12" fill="#151518">YE1</text>
+<text x="374" y="395" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="516" y1="381.0" x2="526" y2="381.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>news.ycombinator.com entry 2: Root YE, P-384</title>
+<rect x="526" y="358" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="377" font-size="12" fill="#151518">Root YE</text>
+<text x="534" y="395" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="676" y1="381.0" x2="686" y2="381.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>news.ycombinator.com entry 3: ISRG Root X2, P-384</title>
+<rect x="686" y="358" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="694" y="377" font-size="12" fill="#151518">ISRG Root X2</text>
+<text x="694" y="395" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="448.0" font-size="15" font-weight="600" fill="#151518">letsencrypt.org</text>
+<g><title>letsencrypt.org entry 0: letsencrypt.org, P-256</title>
+<rect x="206" y="420" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="439" font-size="12" fill="#151518">letsencrypt.org</text>
+<text x="214" y="457" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="443.0" x2="366" y2="443.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>letsencrypt.org entry 1: YE2, P-384</title>
+<rect x="366" y="420" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="374" y="439" font-size="12" fill="#151518">YE2</text>
+<text x="374" y="457" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="516" y1="443.0" x2="526" y2="443.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>letsencrypt.org entry 2: Root YE, P-384</title>
+<rect x="526" y="420" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="439" font-size="12" fill="#151518">Root YE</text>
+<text x="534" y="457" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="676" y1="443.0" x2="686" y2="443.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>letsencrypt.org entry 3: ISRG Root X2, P-384</title>
+<rect x="686" y="420" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="694" y="439" font-size="12" fill="#151518">ISRG Root X2</text>
+<text x="694" y="457" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="510.0" font-size="15" font-weight="600" fill="#151518">www.google.com</text>
+<g><title>www.google.com entry 0: www.google.com, P-256</title>
+<rect x="206" y="482" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="501" font-size="12" fill="#151518">www.google.com</text>
+<text x="214" y="519" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="505.0" x2="366" y2="505.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>www.google.com entry 1: WE2, P-256 (P-256 CA key)</title>
+<rect x="366" y="482" width="150" height="46" rx="3" fill="#2d4f93" stroke="#151518" stroke-width="3"/>
+<text x="374" y="501" font-size="12" fill="#ffffff">WE2</text>
+<text x="374" y="519" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#ffffff">P-256  CA</text></g>
+<line x1="516" y1="505.0" x2="526" y2="505.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>www.google.com entry 2: GTS Root R4, P-384</title>
+<rect x="526" y="482" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="501" font-size="12" fill="#151518">GTS Root R4</text>
+<text x="534" y="519" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="572.0" font-size="15" font-weight="600" fill="#151518">wikipedia.org</text>
+<g><title>wikipedia.org entry 0: *.wikipedia.org, P-256</title>
+<rect x="206" y="544" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="563" font-size="12" fill="#151518">*.wikipedia.org</text>
+<text x="214" y="581" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-256</text></g>
+<line x1="356" y1="567.0" x2="366" y2="567.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>wikipedia.org entry 1: YE2, P-384</title>
+<rect x="366" y="544" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="374" y="563" font-size="12" fill="#151518">YE2</text>
+<text x="374" y="581" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="516" y1="567.0" x2="526" y2="567.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>wikipedia.org entry 2: Root YE, P-384</title>
+<rect x="526" y="544" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="563" font-size="12" fill="#151518">Root YE</text>
+<text x="534" y="581" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<line x1="676" y1="567.0" x2="686" y2="567.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>wikipedia.org entry 3: ISRG Root X2, P-384</title>
+<rect x="686" y="544" width="150" height="46" rx="3" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="694" y="563" font-size="12" fill="#151518">ISRG Root X2</text>
+<text x="694" y="581" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">P-384</text></g>
+<text x="24" y="634.0" font-size="15" font-weight="600" fill="#151518">huggingface.co</text>
+<g><title>huggingface.co entry 0: huggingface.co, RSA-2048</title>
+<rect x="206" y="606" width="150" height="46" rx="3" fill="#e2e3df" stroke="#151518" stroke-width="1.6"/>
+<text x="214" y="625" font-size="12" fill="#151518">huggingface.co</text>
+<text x="214" y="643" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">RSA-2048</text></g>
+<line x1="356" y1="629.0" x2="366" y2="629.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>huggingface.co entry 1: Amazon RSA 2048 M01, RSA-2048</title>
+<rect x="366" y="606" width="150" height="46" rx="3" fill="#e2e3df" stroke="#151518" stroke-width="1.6"/>
+<text x="374" y="625" font-size="12" fill="#151518">Amazon RSA 2048 M01</text>
+<text x="374" y="643" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">RSA-2048</text></g>
+<line x1="516" y1="629.0" x2="526" y2="629.0" stroke="#151518" stroke-width="1.6"/>
+<g><title>huggingface.co entry 2: Amazon Root CA 1, RSA-2048</title>
+<rect x="526" y="606" width="150" height="46" rx="3" fill="#e2e3df" stroke="#151518" stroke-width="1.6"/>
+<text x="534" y="625" font-size="12" fill="#151518">Amazon Root CA 1</text>
+<text x="534" y="643" font-family="DM Mono, Courier New, monospace" font-size="12" font-weight="500" fill="#151518">RSA-2048</text></g>
+<rect x="24" y="674" width="22" height="14" rx="2" fill="#2d4f93" stroke="#151518" stroke-width="3"/>
+<text x="54" y="686" font-size="13" fill="#151518">P-256 key on a CA certificate (entry 1 or higher)</text>
+<rect x="400" y="674" width="22" height="14" rx="2" fill="#f7f7f5" stroke="#151518" stroke-width="1.6"/>
+<text x="430" y="686" font-size="13" fill="#151518">other EC key</text>
+<rect x="540" y="674" width="22" height="14" rx="2" fill="#e2e3df" stroke="#151518" stroke-width="1.6"/>
+<text x="570" y="686" font-size="13" fill="#151518">RSA-2048</text>
+<text x="24" y="710" font-size="12" fill="#55575f">8 hand-picked sites, chain as served on 4 Dec 2026 (OpenSSL 3.5.5). Not a sample of the web.</text>
+</svg>

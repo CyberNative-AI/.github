@@ -1,0 +1,29 @@
+host,entry,role,subject,public_key,is_p256_ca
+example.com,0,server certificate,example.com,P-256,0
+example.com,1,CA certificate (sent in chain),Cloudflare TLS Issuing ECC CA 3,P-256,1
+example.com,2,CA certificate (sent in chain),SSL.com TLS Transit ECC CA R2,P-384,0
+example.com,3,CA certificate (sent in chain),SSL.com TLS ECC Root CA 2022,P-384,0
+cloudflare.com,0,server certificate,cloudflare.com,P-256,0
+cloudflare.com,1,CA certificate (sent in chain),WE1,P-256,1
+cloudflare.com,2,CA certificate (sent in chain),GTS Root R4,P-384,0
+github.com,0,server certificate,github.com,P-256,0
+github.com,1,CA certificate (sent in chain),Sectigo Public Server Authentication CA DV E36,P-256,1
+github.com,2,CA certificate (sent in chain),Sectigo Public Server Authentication Root E46,P-384,0
+news.ycombinator.com,0,server certificate,news.ycombinator.com,P-256,0
+news.ycombinator.com,1,CA certificate (sent in chain),YE1,P-384,0
+news.ycombinator.com,2,CA certificate (sent in chain),Root YE,P-384,0
+news.ycombinator.com,3,CA certificate (sent in chain),ISRG Root X2,P-384,0
+letsencrypt.org,0,server certificate,letsencrypt.org,P-256,0
+letsencrypt.org,1,CA certificate (sent in chain),YE2,P-384,0
+letsencrypt.org,2,CA certificate (sent in chain),Root YE,P-384,0
+letsencrypt.org,3,CA certificate (sent in chain),ISRG Root X2,P-384,0
+www.google.com,0,server certificate,www.google.com,P-256,0
+www.google.com,1,CA certificate (sent in chain),WE2,P-256,1
+www.google.com,2,CA certificate (sent in chain),GTS Root R4,P-384,0
+wikipedia.org,0,server certificate,*.wikipedia.org,P-256,0
+wikipedia.org,1,CA certificate (sent in chain),YE2,P-384,0
+wikipedia.org,2,CA certificate (sent in chain),Root YE,P-384,0
+wikipedia.org,3,CA certificate (sent in chain),ISRG Root X2,P-384,0
+huggingface.co,0,server certificate,huggingface.co,RSA-2048,0
+huggingface.co,1,CA certificate (sent in chain),Amazon RSA 2048 M01,RSA-2048,0
+huggingface.co,2,CA certificate (sent in chain),Amazon Root CA 1,RSA-2048,0
