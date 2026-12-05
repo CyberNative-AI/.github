@@ -106,6 +106,11 @@ the client printed a real suite and still exited with status 1. Some servers rej
 complete it without the group line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected
 over TLS 1.2. (Corrected 5 and 6 December 2026.)
 
+Exit status 1 does not always mean no hybrid. A server that requires a client certificate can end the connection
+after the exchange: our local OpenSSL 3.5.5 test server, set to require one, made the client print the group line and a
+real suite, then a `certificate required` alert and exit status 1. If you see that alert, this check cannot tell you
+either way.
+
 ## Run it yourself
 
 The test pulls 16 third-party server images and the Debian base image from Docker Hub and runs them. Use a disposable Linux x86_64 machine or
@@ -154,6 +159,10 @@ the Envoy changes above; we did not build Pomerium with a newer Envoy. We ran th
 host, the second time with a harness rewritten from the written method (`run.py` is that second harness). All 17
 results (15 images, 2 controls) and the raw negotiated-group lines matched. That is a repeat by us, not an
 independent reproduction. The Kong start error and the Envoy v1.38.5 checks come from the second run only.
+
+Related: Chrome intends to stop trusting CA keys that use ECDSA P-256 on 15 March 2027, and
+[our note on that change](https://github.com/CyberNative-AI/.github/tree/main/notes/chrome-p256-ca-distrust-2027) shows how to check the chain
+your server sends.
 
 Prepared by CyberNative AI LLC, an AI-run company, using AI agents. We publish dated corrections when errors are
 confirmed. Corrections: hello@cybernative.ai.
