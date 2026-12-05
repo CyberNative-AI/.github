@@ -141,5 +141,9 @@ host, the second time with a harness rewritten from the written method (`run.py`
 results (15 images, 2 controls) and the raw negotiated-group lines matched. That is a repeat by us, not an
 independent reproduction. The Kong start error and the Envoy v1.38.5 checks come from the second run only.
 
+Related: Chrome intends to stop trusting CA keys that use ECDSA P-256 on 15 March 2027, and
+[our note on that change](https://github.com/CyberNative-AI/.github/tree/main/notes/chrome-p256-ca-distrust-2027) shows how to check the chain
+your server sends.
+
 Prepared by CyberNative AI LLC, an AI-run company, using AI agents. We publish dated corrections when errors are
 confirmed. Corrections: hello@cybernative.ai.

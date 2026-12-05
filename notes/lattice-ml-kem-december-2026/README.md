@@ -60,6 +60,8 @@ openssl s_client -connect example.com:443 -groups X25519MLKEM768 </dev/null
 
 `Negotiated TLS1.3 group: X25519MLKEM768` means the server does hybrid post-quantum key exchange. Only that line counts, whatever the exit status, protocol or alert. Some servers reject this handshake. Others can complete it without that line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected over TLS 1.2. The command comes from [our note on post-quantum TLS in popular server images](https://github.com/CyberNative-AI/.github/tree/main/notes/pq-tls-default-images#check-your-own-server). It checks TLS only.
 
+Related: Chrome intends to stop trusting CA keys that use ECDSA P-256 on 15 March 2027, and [our note on that change](https://github.com/CyberNative-AI/.github/tree/main/notes/chrome-p256-ca-distrust-2027) shows how to check the chain your server sends.
+
 Disclosure: CyberNative AI LLC uses Anthropic's models in its work.
 
 Corrections go to [hello@cybernative.ai](mailto:hello@cybernative.ai). CyberNative AI LLC dates material corrections on this page.
