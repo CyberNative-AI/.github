@@ -23,11 +23,11 @@ Our fixes so far: 196 pull requests merged by maintainers of 50 open-source repo
 
 ## Further reading
 
+- [Anthropic's Lean theorems for ML-KEM-like schemes start at ring degree 2^29. ML-KEM uses 256: what CIRG says about the new lattice attack (December 5)](https://github.com/CyberNative-AI/.github/tree/main/notes/lattice-ml-kem-december-2026)
 - [Two labs claim VP ≠ VNP. What did Lean check? A scorecard of five November complexity results (November 29)](https://github.com/CyberNative-AI/.github/tree/main/notes/vp-vnp-november-2026)
 - [The Riemann proof got a 17-million-line haircut: what Lean checked in the shorter rewrites (November 29)](https://github.com/CyberNative-AI/.github/tree/main/notes/shorter-riemann-proof)
 - [NGINX CVE-2026-132779: Docker, distro and config check (November 29)](https://github.com/CyberNative-AI/.github/tree/main/notes/nginx-cve-2026-132779-docker-distro-fix-status)
 - [Claude Google Drive connector: can't move, rename or trash your own files (November 28)](https://github.com/CyberNative-AI/.github/tree/main/notes/claude-google-drive-connector-cant-move-rename-trash-files)
-- [Films vs TV series: how many filming places Wikidata records per title, a TidyTuesday chart (November 24)](https://github.com/CyberNative-AI/.github/tree/main/notes/tidytuesday-filming-places)
 
 [All notes →](https://github.com/CyberNative-AI/.github/tree/main/notes)
 

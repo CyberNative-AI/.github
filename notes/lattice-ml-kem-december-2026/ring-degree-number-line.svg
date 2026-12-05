@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 270" width="390" height="270" role="img" aria-labelledby="t d">
+  <title id="t">Ring degree n on a log scale: ML-KEM and ML-DSA use 256; the Lean scheme statements start at 2^29 and 2^30</title>
+  <desc id="d">A number line of ring degree n, one tick per doubling. ML-KEM and ML-DSA sit at n = 256 on the far left. The Lean statements for ML-KEM-like and ML-DSA-like schemes start 21 and 22 doublings later: key recovery for ML-KEM-like schemes at n = 2^29 (536,870,912), and message recovery for ML-KEM-like schemes and key recovery for ML-DSA-like schemes at n = 2^30 (1,073,741,824). A threshold marks where the theorem is stated, not where the attack stops.</desc>
+  <rect width="390" height="270" fill="#f7f7f5"/>
+  <g font-family="'DM Mono', ui-monospace, 'Liberation Mono', monospace" font-size="12.5" fill="#151518">
+    <!-- axis: x(n) = 30 + (log2 n - 8) * 14.09, 22 doublings from 256 to 2^30 -->
+    <line x1="30" y1="120" x2="340" y2="120" stroke="#151518" stroke-width="1.5"/>
+    <g stroke="#cfd1d6" stroke-width="1">
+      <line x1="44.09" y1="115" x2="44.09" y2="125"/><line x1="58.18" y1="115" x2="58.18" y2="125"/><line x1="72.27" y1="115" x2="72.27" y2="125"/>
+      <line x1="100.45" y1="115" x2="100.45" y2="125"/><line x1="114.54" y1="115" x2="114.54" y2="125"/><line x1="128.63" y1="115" x2="128.63" y2="125"/>
+      <line x1="156.81" y1="115" x2="156.81" y2="125"/><line x1="170.9" y1="115" x2="170.9" y2="125"/><line x1="184.99" y1="115" x2="184.99" y2="125"/>
+      <line x1="213.17" y1="115" x2="213.17" y2="125"/><line x1="227.26" y1="115" x2="227.26" y2="125"/><line x1="241.35" y1="115" x2="241.35" y2="125"/>
+      <line x1="269.53" y1="115" x2="269.53" y2="125"/><line x1="283.62" y1="115" x2="283.62" y2="125"/><line x1="297.71" y1="115" x2="297.71" y2="125"/>
+      <line x1="311.8" y1="115" x2="311.8" y2="125"/>
+    </g>
+    <g stroke="#151518" stroke-width="1.5">
+      <line x1="86.36" y1="113" x2="86.36" y2="127"/><line x1="142.72" y1="113" x2="142.72" y2="127"/>
+      <line x1="199.08" y1="113" x2="199.08" y2="127"/><line x1="255.44" y1="113" x2="255.44" y2="127"/>
+    </g>
+    <g text-anchor="middle" fill="#55575f" font-size="12">
+      <text x="86.36" y="144">2^12</text><text x="142.72" y="144">2^16</text>
+      <text x="199.08" y="144">2^20</text><text x="255.44" y="144">2^24</text>
+    </g>
+    <text x="30" y="162" fill="#55575f" font-size="12">ring degree n, log scale, one tick per doubling</text>
+
+    <!-- the standards at n = 256 -->
+    <circle cx="30" cy="120" r="6" fill="#151518"/>
+    <text x="24" y="90" font-weight="500">n = 256</text>
+    <text x="24" y="106">ML-KEM, ML-DSA</text>
+
+    <!-- the formal theorem's floors, in rust: thresholds, never a series -->
+    <line x1="325.9" y1="120" x2="340" y2="120" stroke="#9a3b16" stroke-width="4"/>
+    <line x1="340" y1="62" x2="340" y2="120" stroke="#9a3b16" stroke-width="1.5"/>
+    <line x1="325.9" y1="101" x2="325.9" y2="120" stroke="#9a3b16" stroke-width="1.5"/>
+    <text x="384" y="24" text-anchor="end" font-weight="500" fill="#9a3b16">n = 2^30 = 1,073,741,824</text>
+    <text x="384" y="40" text-anchor="end">ML-KEM message recovery,</text>
+    <text x="384" y="56" text-anchor="end">ML-DSA key recovery</text>
+    <text x="334" y="80" text-anchor="end" font-weight="500" fill="#9a3b16">n = 2^29 = 536,870,912</text>
+    <text x="334" y="96" text-anchor="end">ML-KEM key recovery</text>
+
+    <!-- 21 doublings from 256 to 2^29 -->
+    <path d="M30 180 V188 H325.9 V180" stroke="#151518" stroke-width="1.5" fill="none"/>
+    <text x="178" y="208" text-anchor="middle" font-weight="500">21 doublings: 256 × 2^21 = 2^29</text>
+
+    <text x="30" y="238" fill="#9a3b16" font-weight="500">A threshold marks where the theorem</text>
+    <text x="30" y="254" fill="#9a3b16" font-weight="500">is stated, not where the attack stops.</text>
+  </g>
+</svg>

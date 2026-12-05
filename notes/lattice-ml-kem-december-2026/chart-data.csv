@@ -1,0 +1,7 @@
+point,n,log2_n,doublings_above_256,what_it_is,unit,source_file,source_line,source_text
+standard,256,8,0,ML-KEM and ML-DSA ring degree,ring degree n (power-of-two cyclotomic ring),reads/cirg-statement-1.html,265,"ML-KEM and ML-DSA reach higher security levels by increasing the number of components (the rank k) while keeping n=256 fixed."
+standard,256,8,0,ML-KEM modulus 3329 = 13 * 256 + 1 (the standard's degree),ring degree n,reads/Cases-main.lean,510,"(the standard has `3329 = 13 · 256 + 1`)"
+standard,256,8,0,ML-DSA modulus 8380417 = 32736 * 256 + 1 (the standard's degree),ring degree n,reads/Cases-main.lean,539,"(the standard has `8380417 = 32736 · 256 + 1`)"
+floor_kem_key_recovery,536870912,29,21,Lean statement MLKEMLike.KeyRecoveryInFamiliesTheorem: all n >= 2^29,ring degree n,reads/Cases-main.lean,513,"∀ n ≥ 2 ^ 29, n.isPowerOfTwo → ∀ q ∈ Set.Icc (13 * n) (2 ^ n), q.Prime →"
+floor_kem_message_recovery,1073741824,30,22,Lean statement MLKEMLike.MessageRecoveryInFamiliesTheorem: all n >= 2^30,ring degree n,reads/Cases-main.lean,525,"∀ n ≥ 2 ^ 30, n.isPowerOfTwo → ∀ q ∈ Set.Icc (13 * n) (2 ^ n), q.Prime →"
+floor_dsa_key_recovery,1073741824,30,22,Lean statement MLDSALike.KeyRecoveryInFamiliesTheorem: all n >= 2^30,ring degree n,reads/Cases-main.lean,542,"∀ n ≥ 2 ^ 30, n.isPowerOfTwo → ∀ q ∈ Set.Icc (32736 * n) (2 ^ n), q.Prime →"
