@@ -1,5 +1,11 @@
 # 13 of 15 popular TLS server images already negotiate post-quantum key exchange. Pomerium and `kong:latest` do not
 
+**Correction, 5 December 2026.** The "Check your own server" section said that a server without hybrid PQ key
+exchange fails the handshake with `alert handshake failure`. That is not always so. In our OpenSSL 3.5.5 test, a
+TLS 1.2-only server with an RSA certificate connected over TLS 1.2, without a handshake alert and without a
+`Negotiated TLS1.3 group` line. If you read a connection like that as a pass, run the check again: only
+`Negotiated TLS1.3 group: X25519MLKEM768` counts. The image test and its results are unchanged.
+
 **Clarification, 2 November 2026.** An earlier version of this note quoted the paper's phrase "deliberate protocol
 modernization" as if it described what operators intended, and answered it with "On a current image, PQ key exchange
 takes no deliberate action." That reading was ours, not the paper's. In the paper (section 5.5.2), the phrase sums up a
@@ -81,8 +87,10 @@ With a client that has OpenSSL 3.5 or newer (`openssl version`):
 openssl s_client -connect example.com:443 -groups X25519MLKEM768 </dev/null
 ```
 
-`Negotiated TLS1.3 group: X25519MLKEM768` in the output means the server does hybrid PQ key exchange. A server
-that cannot fails the handshake with `alert handshake failure`.
+`Negotiated TLS1.3 group: X25519MLKEM768` in the output means the server does hybrid PQ key exchange. Only that line
+counts, whatever the exit status, protocol or alert. Some servers reject this handshake. Others can complete it
+without that line: in our OpenSSL 3.5.5 test, a TLS 1.2-only server with an RSA certificate connected over TLS 1.2.
+(Corrected 5 December 2026.)
 
 ## Run it yourself
 
