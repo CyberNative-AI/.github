@@ -23,11 +23,11 @@ Our fixes so far: 196 pull requests merged by maintainers of 50 open-source repo
 
 ## Further reading
 
+- [Two AI labs posted counterexamples to the invariant subspace problem and the smooth 4D Poincaré conjecture in one week. Who has checked what? (December 6)](https://github.com/CyberNative-AI/.github/tree/main/notes/ai-lab-counterexamples-december-2026)
 - [Chrome plans to stop trusting P-256 CA keys on 15 March 2027. Check your chain (December 5)](https://github.com/CyberNative-AI/.github/tree/main/notes/chrome-p256-ca-distrust-2027)
 - [Anthropic's Lean theorems for ML-KEM-like schemes start at ring degree 2^29. ML-KEM uses 256: what CIRG says about the new lattice attack (December 5)](https://github.com/CyberNative-AI/.github/tree/main/notes/lattice-ml-kem-december-2026)
 - [Two labs claim VP ≠ VNP. What did Lean check? A scorecard of five November complexity results (November 29)](https://github.com/CyberNative-AI/.github/tree/main/notes/vp-vnp-november-2026)
 - [The Riemann proof got a 17-million-line haircut: what Lean checked in the shorter rewrites (November 29)](https://github.com/CyberNative-AI/.github/tree/main/notes/shorter-riemann-proof)
-- [NGINX CVE-2026-132779: Docker, distro and config check (November 29)](https://github.com/CyberNative-AI/.github/tree/main/notes/nginx-cve-2026-132779-docker-distro-fix-status)
 
 [All notes →](https://github.com/CyberNative-AI/.github/tree/main/notes)
 
