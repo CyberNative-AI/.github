@@ -8,7 +8,7 @@ Run this in your app's directory:
 grep -E '^    (eventmachine|thin|kostya-sigar|yajl-ruby|hiredis|therubyracer|ffi-yajl|debase|cbor|timfel-krb5-auth|ruby-debug-ide|atomic|bson_ext|iconv|hpricot|rblineprof|zookeeper|numo-narray|ruby-stemmer|panko_serializer|algorithms) \(' Gemfile.lock
 ```
 
-Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) are not affected ([Update](#update-2026-11-06), [Update](#update-2026-12-05)).
+Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. On 2026-12-09 we ran the same test on 4.1.0-preview2, and every gem gave the same result ([Update](#update-2026-12-09)). If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) are not affected ([Update](#update-2026-11-06), [Update](#update-2026-12-05)).
 
 Ruby 4.1.0 has no announced release date. Ruby usually ships its new version on December 25.
 
@@ -127,7 +127,7 @@ Every gem and its result: [`results.csv`](results.csv) (its `rank` column is eco
 
 ## Limits
 
-Ruby 4.1.0-preview1, not the release; later previews may change the list. Linux x86_64 on Debian bookworm with GCC 12; not macOS, Windows or ARM. Only the latest release of each gem; we did not test older versions you may have pinned. The 21 gems that failed on 4.0.7 and the 4 that timed out are not measured. Where none of our `require` names matched (17 of the 118, and the 7 marked * among the 21), we checked install only. Download counts are all-time, not current use. One run on our own hardware; not reproduced by anyone else.
+Ruby 4.1.0-preview1, rechecked on 4.1.0-preview2 ([Update](#update-2026-12-09)), not the release; the release may still change the list. Linux x86_64 on Debian bookworm with GCC 12; not macOS, Windows or ARM. Only the latest release of each gem; we did not test older versions you may have pinned. The 21 gems that failed on 4.0.7 and the 4 that timed out are not measured. Where none of our `require` names matched (17 of the 118, and the 7 marked * among the 21), we checked install only. Download counts are all-time, not current use. One main run per preview on our own hardware; not reproduced by anyone else.
 
 ## Correction, 2026-11-05
 
@@ -170,6 +170,14 @@ As of 2026-11-08 none of the four is merged, so the "no" in the table still desc
 yajl-ruby released 1.4.4 on 2026-12-02 and closed the release request, [brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233). Compared with our pin at `6501652d`, tag `1.4.4` changes only CI settings and the version number. In the gem from rubygems.org, `ext/` is identical to that commit and contains none of the removed names. On the same two images, with Bundler, 1.4.4 compiled, loaded and round-tripped a small hash on 4.1.0-preview1 and on 4.0.7, and its shared object has no undefined symbol from our list of removed names; 1.4.3, built on 4.0.7, has one, `rb_data_object_zalloc` ([`reproduce/src/yajl_ruby_1_4_4.sh`](reproduce/src/yajl_ruby_1_4_4.sh)).
 
 Of the 21 gems, three are now fixed but not released (eventmachine, thin, iconv) and three have released fixes (cbor, panko_serializer, yajl-ruby). On 2026-12-05 none of the other 15 had a release newer than the one we tested. The table above still shows what we measured on 2026-10-21, with the fix column brought up to date.
+
+## Update, 2026-12-09
+
+Ruby 4.1.0-preview2 was released on 2026-12-08. Its [release notes](https://www.ruby-lang.org/en/news/2026/12/08/ruby-4-1-0-preview2-released/) keep the same "Removed APIs" list ([Feature #21768](https://bugs.ruby-lang.org/issues/21768)). On 2026-12-09 we ran the same test on the official `ruby:4.1.0-preview2-bookworm` image, pinned by digest, using the 2026-10-21 download directory and the same 165 gem names and versions, and the same two control extensions. Against the 4.0.7 results from 2026-10-21, every gem gave the same result as on 4.1.0-preview1, including whether it failed at install or at `require`. The counts in the table above are unchanged: 118, 22, 21 and 4. rinku again failed only on the `ruby_abi_version` check that preview builds have.
+
+On preview2, these Bundler configurations installed and completed a small test: the eventmachine and iconv commit pins, yajl-ruby 1.4.4, panko_serializer 1.0.0, cbor 0.6.1.1, and molinillo 0.8.0 and mobility 1.3.2 with `gem "tsort"`. thin is narrower: with the eventmachine and thin pins together, thin installed, `require "thin"` worked and its parser was created, and then our test stopped with a TypeError at its last statement, `Thin::VERSION::STRING`, as it did on both earlier Rubies ([`reproduce/`](reproduce/), sections 5 and 8). eventmachine 1.2.7, iconv 1.1.1 and yajl-ruby 1.4.3 still failed to install.
+
+This is still a preview, with one main run on our own hardware. We tested the gem versions from 2026-10-21, not later releases; their dependencies came from rubygems.org on 2026-12-09 ([`reproduce/`](reproduce/), section 8).
 
 More dated breaking changes across languages and platforms, with a weekly email: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
 

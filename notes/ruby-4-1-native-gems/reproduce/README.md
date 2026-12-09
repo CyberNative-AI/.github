@@ -6,6 +6,7 @@ Images, pinned by digest (`data/images.txt`):
 
 - `ruby:4.0.7-bookworm`: `ruby@sha256:6a41409902453ca21a68e1a63239f206728ec6d549d56163e99c347eef7c439a`
 - `ruby:4.1.0-preview1-bookworm`: `ruby@sha256:c8df226103e1281b0e2e4b56c44ef065e91731980a12889681c11df71c2a9dcb`
+- `ruby:4.1.0-preview2-bookworm` (added 2026-12-09, section 8): `ruby@sha256:056e297343acbf66914887e61383aef762ec7733aa6df4038b1bc9e4e7e71bcc`
 
 ```sh
 A40=ruby@sha256:6a41409902453ca21a68e1a63239f206728ec6d549d56163e99c347eef7c439a
@@ -99,6 +100,24 @@ Update 2026-12-06: the earlier `src/cbor_0_6_1_1.sh` could print `REMOVED_UNDEFI
 ## 7. Update 2026-12-05: yajl-ruby 1.4.4
 
 `src/yajl_ruby_1_4_4.sh` bundles the released `yajl-ruby` 1.4.4, requires it as `yajl`, encodes and parses a small hash, and then counts the undefined symbols of its shared object that appear in `data/removed.txt`. If the install, the `require`, the shared object, `data/removed.txt` or `nm` fails, it prints `NOT_COUNTED` with the reason and exits 1 instead of printing a count. Run it with the loop in section 6, replacing the script name. `YAJL_V` selects another version. On 2026-12-05, 1.4.4 printed `INSTALL rc=0`, `REQUIRE_RUN rc=0` and `REMOVED_UNDEFINED 0` on both images; 1.4.3 on 4.0.7 printed `REMOVED_UNDEFINED 1` (`rb_data_object_zalloc`). Results are in `work/Y144-<arm>/` (`work/Y143-A40/` for the check).
+
+## 8. Update 2026-12-09: Ruby 4.1.0-preview2
+
+To run the main test on preview2, use the loop in section 2 in a new directory, with `A41` set to the preview2 digest. `src/score.py` then compares 4.0.7 with preview2:
+
+```sh
+A41=ruby@sha256:056e297343acbf66914887e61383aef762ec7733aa6df4038b1bc9e4e7e71bcc
+```
+
+We did not rerun 4.0.7: we ran only preview2 and scored it against our 2026-10-21 results on 4.0.7, using the 2026-10-21 download directory, the same 165 gem names and versions, and the same rules. The controls behaved as before (`cyba_untyped` broke, `cyba_typed` did not), and the counts were 118 OK, 22 BREAK, 21 ENV and 4 TIMEOUT. For every gem, the outcome, the `gem install` exit code, the `require` names that loaded and the removed symbols left undefined matched our preview1 run, so `../results.csv` describes preview2 too.
+
+`src/fix_preview2.sh` follows `src/fix_exec.sh`, but tests the Gemfile lines the note gives now, with the released versions the note calls broken as checks. It is the script we ran, with only its first comment reworded. Run it on preview2:
+
+```sh
+docker run --rm -e ARM=A42 --cpus 4 --memory 6g --memory-swap 6g --pids-limit 2048 -v "$PWD:/src:ro" -v "$PWD/work:/work" "$A41" timeout -k 10 10800 bash /src/src/fix_preview2.sh
+```
+
+On 2026-12-09, `install.rc` and `run.rc` were 0 for `em-head`, `iconv-head`, `yajl-144`, `panko-100`, `cbor-0611`, `molinillo-tsort` and `mobility-tsort`. `thin-head` installed and stopped at the same wrong `Thin::VERSION::STRING` statement as in section 5, after `require "thin"` and `Thin::HttpParser.new`. The checks `em-rel`, `iconv-rel` and `yajl-rel` failed to install (`install.rc` 5). Results are in `work/PINS-A42/<case>/`.
 
 ## Licence
 
