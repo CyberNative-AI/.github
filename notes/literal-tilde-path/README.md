@@ -66,6 +66,8 @@ Coding agents, CI jobs and editor tasks often run inside a repository someone el
 
 ## ShellCheck misses the common form
 
+**Update, December 18, 2026:** ShellCheck v0.12.0 flags all four lines of the example below with SC2147. The heading, the next sentence and the example's comments describe the versions we tested in October; the update at the end of this section gives the new count.
+
 ShellCheck has a rule for this, SC2147, but it checks only plain assignments. Its SC2088 warning fires when a quoted value starts with `~`, not when `~` follows a colon:
 
 ```sh
@@ -78,6 +80,8 @@ export PATH="~/d:$PATH"      # SC2088
 ShellCheck 0.10.0, 0.11.0 and master build v0.11.0-120-g98deabe gave the same result in our October 12, 2026 tests. On the 21 literal PATH lines we found across our samples, ShellCheck 0.10.0 flagged the 11 where the tilde starts the quoted value. It missed the other 10, all with the tilde after a colon in an `export` argument. We reported this upstream: https://github.com/koalaman/shellcheck/issues/3559.
 
 **Update, November 27, 2026:** ShellCheck's maintainer merged [a change by ump45nose](https://github.com/koalaman/shellcheck/pull/3563) that extends SC2147 to `PATH=…` arguments of `export`, `declare`, `typeset` and `local`, and closed [our report](https://github.com/koalaman/shellcheck/issues/3559) as completed. The change is on ShellCheck's master branch. The latest tagged release, v0.11.0, predates it. We have not re-run our tests against a build that includes it. The October 12 results above are unchanged.
+
+**Update, December 18, 2026:** [ShellCheck v0.12.0](https://github.com/koalaman/shellcheck/releases/tag/v0.12.0), released December 3, includes the change. Its changelog lists "SC2147: Check for tilde in $PATH now also triggers for declare/local/export". We ran the official v0.12.0 Linux x86_64 release binary on the same 19 files from our October 12 sample, with the same command (`shellcheck -s bash`). It flags 20 of the 21 literal PATH lines, up from 11 with 0.10.0: the same 11 as before, plus 9 of the 10 with the tilde after a colon in an `export` argument, each with SC2147. The tenth is in a template file whose `{{ … }}` lines ShellCheck cannot parse. Both versions report syntax errors for that file and no PATH warning; with the `{{ … }}` lines removed, v0.12.0 flags the PATH line too. All four lines of the example above now get SC2147 from v0.12.0; the comments there are our October results.
 
 ## What this does not show
 
