@@ -134,6 +134,8 @@ Since November 23, `sample/clone.sh` also keeps every `action.yml` and `action.y
 
 In our tested Ubuntu 26.04 container, `base64`, `cut`, `date`, `nproc` and the other tested coreutils are [uutils coreutils](https://github.com/uutils/coreutils) 0.10.0, a Rust rewrite, instead of GNU coreutils 9.4. We extracted 5,133 direct coreutils calls from bash `run:` steps in 602 of 1,297 repositories selected through GitHub searches (stars ≥10, pushed September 21–October 11, 2026; one repository per owner). Each distinct call ran against synthetic files under GNU 9.4, uutils 0.10.0 and GNU 9.7. The frozen analysis ruled the run INVALID because its determinism gate failed. In a post-hoc analysis, we tested representative realistic inputs for the commands that differed, then applied one label per command to all its confirmed divergent occurrences. That assigned no breaking labels among the 1,297 repositories under `C.UTF-8` and the assumption of no CPU quota. We did not run complete workflows or test every occurrence with its real inputs.
 
+*Correction, December 18, 2026:* "no breaking labels" missed `date` with `%3N`, or any other width below 9 on `%N`. uutils 0.10.0 drops the leading zeros of the fraction before it applies the width, so 42 ms past the second prints as `420`, not `042`. Any reading taken in the first tenth of a second is wrong: `date +%s%3N` can run up to almost a second ahead and go backwards between two calls, which breaks durations and timestamps built from it. Two of the 1,297 sampled repositories call `date +%s%3N`, and 6 of the 175 most-starred repositories we also extracted call it or `date -u +%Y-%m-%dT%H:%M:%S.%3NZ`. Our fixture ran both forms, but under a clock frozen at a whole second, where every implementation prints `000`, so it could not see the difference. uutils fixed it in 0.13.0 ([#15698](https://github.com/uutils/coreutils/pull/15698)); Ubuntu 26.04's current package, 0.10.0-1ubuntu2~26.04.2, still has it. These print the GNU digits on both 24.04 and 26.04: `date +%s%N | cut -c1-13` for epoch milliseconds, and `ts="$(date -u +%FT%T.%N | cut -c1-23)Z"` for an ISO time.
+
 What does behave differently:
 
 | Call in the sample | Repos | 24.04 (GNU 9.4) | 26.04 (uutils 0.10.0) |
@@ -158,6 +160,7 @@ docker run --rm ubuntu:26.04 sh -c 'printf "aGVsbG8\n" | base64 -d; echo " exit 
 docker run --rm --cpus 2 ubuntu:24.04 nproc   # the CPU affinity count
 docker run --rm --cpus 2 ubuntu:26.04 nproc   # 2
 docker run --rm ubuntu:26.04 sh -c 'echo hi > f; sha256sum f | sed "s/^/  /" > s; sha256sum -c s; echo "exit $?"'   # exit 1 (24.04: f: OK, exit 0)
+docker run --rm ubuntu:26.04 date -d @1791806400.042 +%s%3N   # 1791806400420 (24.04: 1791806400042)
 ```
 
 How this was measured: each distinct call ran in `ubuntu:24.04` and `ubuntu:26.04` containers (network off) against a synthetic file set, with GNU 9.7 from the 26.04 archive as a third arm. The 26.04 container has the same coreutils meta-package version listed in the [runner image README](https://github.com/actions/runner-images/blob/2c421200c9e6873283a7b1d63bb122bc906139a1/images/ubuntu/Ubuntu2604-Readme.md). We did not verify the hosted runner's installed uutils binary version. Code, call list, raw outputs and the commands to run it again: [`coreutils/`](coreutils/).
