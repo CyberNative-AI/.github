@@ -39,7 +39,7 @@ Rank is all-time downloads among all gems, from [ecosyste.ms](https://packages.e
 | hpricot 0.8.6 | 2,005 | install | no repository listed |
 | rblineprof 0.3.7 | 2,208 | **require** | no |
 | zookeeper 1.5.5 | 2,260 | install* | no |
-| numo-narray 0.9.2.1 | 2,753 | install (`rb_alloc_tmp_buffer` signature changed) | no |
+| numo-narray 0.9.2.1 | 2,753 | install (`rb_alloc_tmp_buffer` signature changed) | no; fix proposed ([Update](#update-2026-12-19)) |
 | ruby-stemmer 3.0.0 | 2,756 | install* | no; repository archived ([Update](#update-2026-11-07)) |
 | panko_serializer 0.8.5 | 2,923 | **require** | **yes, released in 1.0.0** (2026-11-06, see [Update](#update-2026-11-06)) |
 | algorithms 1.1.0 | 2,933 | install | no; fix proposed ([Update](#update-2026-11-08)) |
@@ -71,6 +71,8 @@ iconv's fix was merged in January 2026, after its last release, 1.1.1 (December 
 **Archived: therubyracer, atomic, ruby-stemmer.** Their repositories are archived, so no fix is expected. Replace these gems. Their own READMEs name an alternative for two of them: therubyracer's mentions [mini_racer](https://github.com/rubyjs/mini_racer), and atomic's says to use `concurrent-ruby`. We did not test either alternative.
 
 **Fix proposed, not merged: kostya-sigar, ffi-yajl, debase, algorithms.** We sent each project a port to the typed data API, tested on 4.1.0-preview1 and 4.0.7 ([Update](#update-2026-11-08)). Until a maintainer merges and releases it, the gem from rubygems.org still fails on 4.1. Follow the thread for your gem: [chef/ffi-yajl#147](https://github.com/chef/ffi-yajl/pull/147), [kanwei/algorithms#63](https://github.com/kanwei/algorithms/pull/63), [kostya/sigar#17](https://github.com/kostya/sigar/issues/17), [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114). ruby-debug-ide installs debase, so it waits on the debase fix.
+
+**numo-narray: numo-narray-alt installed and ran on 4.1.0-preview1.** [numo-narray-alt](https://rubygems.org/gems/numo-narray-alt) 0.12.1 is a fork whose README says its module, class and method names are unchanged, "making it a drop-in replacement". We installed it from the downloaded gem file with `gem install --local`, offline and without Bundler, loaded it with `require "numo/narray"`, and ran a dot product and `sort_index`. If you need numo-narray on Ruby 4.1, replace it with numo-narray-alt; do not add it alongside. The gem's install notice says having both installed may lead to conflicts. numo-narray-alt needs Ruby 3.2.0 or newer. We did not test it under Bundler, with both gems installed, or under a gem that depends on numo-narray. For numo-narray itself, we reported the build failure with a tested two-line fix as [ruby-numo/numo-narray#250](https://github.com/ruby-numo/numo-narray/issues/250) on 2026-12-19; it is not merged or released. Separately, upstream numo-narray's integer `sort_index` returned out-of-order results in our test on Ruby 4.0.7, so read [the update](#update-2026-12-19) before you rely on any build of it.
 
 **The rest.** None of the others has a newer release on rubygems.org as of 2026-12-05. Ask the maintainer, replace the gem, or plan to stay on Ruby 4.0 until it is fixed.
 
@@ -178,6 +180,24 @@ Ruby 4.1.0-preview2 was released on 2026-12-08. Its [release notes](https://www.
 On preview2, these Bundler configurations installed and completed a small test: the eventmachine and iconv commit pins, yajl-ruby 1.4.4, panko_serializer 1.0.0, cbor 0.6.1.1, and molinillo 0.8.0 and mobility 1.3.2 with `gem "tsort"`. thin is narrower: with the eventmachine and thin pins together, thin installed, `require "thin"` worked and its parser was created, and then our test stopped with a TypeError at its last statement, `Thin::VERSION::STRING`, as it did on both earlier Rubies ([`reproduce/`](reproduce/), sections 5 and 8). eventmachine 1.2.7, iconv 1.1.1 and yajl-ruby 1.4.3 still failed to install.
 
 This is still a preview, with one main run on our own hardware. We tested the gem versions from 2026-10-21, not later releases; their dependencies came from rubygems.org on 2026-12-09 ([`reproduce/`](reproduce/), section 8).
+
+## Update, 2026-12-19
+
+numo-narray is marked "no" in the table because its default branch did not change, but we have since reported the break upstream and tested a replacement.
+
+**The report.** `gem install numo-narray` fails on 4.1.0-preview1 for both 0.9.2.1 and the default branch (commit `95c05257`, 2025-05-29): `sort_index.c:103:11: error: too few arguments to function ‘rb_alloc_tmp_buffer’`. In the 4.1.0-preview1 header, `rb_alloc_tmp_buffer` takes a third argument and is marked private ("an implementation detail of #RB_ALLOCV()"). We filed [ruby-numo/numo-narray#250](https://github.com/ruby-numo/numo-narray/issues/250) at 04:03 UTC on 2026-12-19 with a two-line fix, shown in the issue: `ALLOCV` and `ALLOCV_END` in place of `rb_alloc_tmp_buffer` and `rb_free_tmp_buffer`. With that change, the default branch installed on 4.1.0-preview1 and on 4.0.7. On 4.0.7, `rake test` gave 749 tests, 0 failures and 39 errors with and without the change; all 39 are in the Ractor tests (`undefined method 'take' for an instance of Ractor`), and an open upstream pull request, [ruby-numo/numo-narray#239](https://github.com/ruby-numo/numo-narray/pull/239), changes that call (we did not test it). We have not opened a pull request. The issue had no comments when we last read it, at 04:10 UTC on 2026-12-19.
+
+**numo-narray-alt.** 0.12.1 (released 2026-12-06) installed on 4.1.0-preview1 with `gem install --local` from the downloaded gem file, with no network and without Bundler, and `require "numo/narray"` loaded it as version 0.12.1. A dot product and `sort_index` ran. Its README says "The usage is exactly the same as Numo::NArray"; we ran one `require` and two calls, not its whole API. The gem's install notice says having both gems installed "may lead to conflicts and unexpected behavior", so replace numo-narray with it and do not install both. We did not test both installed. It requires Ruby 3.2.0 or newer.
+
+**Integer `sort_index` on upstream numo-narray.** This is a separate problem we found while testing, and it is not caused by Ruby 4.1. On Ruby 4.0.7 in the official `ruby:4.0.7` image (linux/amd64, Debian trixie, which ships GCC 14.2), we built the unpatched default branch and installed the released 0.9.2.1, and called `sort_index` on 2,000 random arrays of 2 to 12 integers (values 0 to 100) for each of six integer types: Int8, Int16, Int32, Int64, UInt8 and UInt32. For each type, 718 to 846 of the 2,000 results were out of order, on both builds. SFloat and DFloat had 0 of 2,000. One of the shortest failures: Int8 `[12, 72, 9, 75, 5, 79, 64]` returned indexes `[4, 2, 3, 0, 6, 1, 5]`, which read the values as 5, 9, 75, 12, 64, 72, 79. On the same Ruby and build, a second check with Int32 and UInt8 arrays of 10 to 200,000 elements (values 0 to 250): 7 of the 8 results were out of order.
+
+The same script and seed on numo-narray-alt 0.12.1, on 4.1.0-preview1, gave 0 out of order in 12,000 (the six integer types, 2,000 each).
+
+Upstream knows about it. [ruby-numo/numo-narray#243](https://github.com/ruby-numo/numo-narray/issues/243), "`sort_index` returns incorrect results with GCC 13", was opened in September 2025. Its reporter closed it on 2026-10-28 with the comment "Cleaning up stale issues". The pull request that references it, [ruby-numo/numo-narray#245](https://github.com/ruby-numo/numo-narray/pull/245), changes one line in `qsort.c` (plus six test lines) and is still open; we did not test it.
+
+What this means for the change we proposed: it touches only the two lines above, and in our 16 comparison cases (Int32, UInt8, SFloat and DFloat at 10 to 200,000 elements) its `sort_index` results were identical to the unpatched default branch's on 4.0.7. So a build with only that change should install on Ruby 4.1 but keep the integer behaviour above. We did not run the 2,000-array count on a patched build.
+
+**What we did not test.** We ran one compiler and one Ruby for the upstream count, on arrays we generated, so we do not know how it varies with other compilers, platforms, Ruby versions or your data. We did not run Ruby before 4.0, macOS, Windows or ARM, and we used 4.1.0-preview1, not preview2, for these runs. All of these runs were on our own hardware, and no one else has reproduced them.
 
 More dated breaking changes across languages and platforms, with a weekly email: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
 
