@@ -1,6 +1,6 @@
 # Upgrading to Ruby 4.1? Check your Gemfile.lock for these 21 gems first
 
-**Later fix status:** for each of the 21 gems, whether a fix has been released, the commit to pin where the fix is only on the gem's main branch, and what to replace where no fix is coming: [Ruby 4.1 native gems: fix status and what to pin](https://cybernative.ai/guides/ruby-4-1-native-gems-fail-to-install/?ref=note-ruby41-guide).
+**Later fix status:** for each of the 21 gems, whether a fix has been released, the commit to pin where the fix is only on the gem's main branch, and what to replace where no fix is coming: [Ruby 4.1 native gems: fix status and what to pin](https://cybernative.ai/guides/ruby-4-1-native-gems-fail-to-install/?ref=note-ruby41-guide). On 2026-12-22 that page still listed yajl-ruby 1.4.4; use 1.4.5 ([Update](#update-2026-12-22)).
 
 Run this in your app's directory:
 
@@ -8,7 +8,7 @@ Run this in your app's directory:
 grep -E '^    (eventmachine|thin|kostya-sigar|yajl-ruby|hiredis|therubyracer|ffi-yajl|debase|cbor|timfel-krb5-auth|ruby-debug-ide|atomic|bson_ext|iconv|hpricot|rblineprof|zookeeper|numo-narray|ruby-stemmer|panko_serializer|algorithms) \(' Gemfile.lock
 ```
 
-Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. On 2026-12-09 we ran the same test on 4.1.0-preview2, and every gem gave the same result ([Update](#update-2026-12-09)). If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) are not affected ([Update](#update-2026-11-06), [Update](#update-2026-12-05)).
+Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. On 2026-12-09 we ran the same test on 4.1.0-preview2, and every gem gave the same result ([Update](#update-2026-12-09)). If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) do not have this Ruby 4.1 break ([Update](#update-2026-11-06), [Update](#update-2026-12-05)). That is separate from security: for yajl-ruby, use 1.4.5, because 1.4.4 has a published denial-of-service problem ([Update](#update-2026-12-22)).
 
 Ruby 4.1.0 has no announced release date. Ruby usually ships its new version on December 25.
 
@@ -25,7 +25,7 @@ Rank is all-time downloads among all gems, from [ecosyste.ms](https://packages.e
 | eventmachine 1.2.7 | 163 | install | **yes, not released** |
 | thin 2.0.1 | 271 | install (eventmachine, and its own parser) | **yes, not released**; repository archived ([Update](#update-2026-11-07)) |
 | kostya-sigar 2.0.11 | 496 | install* | no; fix proposed ([Update](#update-2026-11-08)) |
-| yajl-ruby 1.4.3 | 503 | install* | **yes, released in 1.4.4** (2026-12-02, see [Update](#update-2026-12-05)) |
+| yajl-ruby 1.4.3 | 503 | install* | **yes, released in 1.4.4** (2026-12-02, see [Update](#update-2026-12-05)); use 1.4.5, a security fix ([Update](#update-2026-12-22)) |
 | hiredis 0.6.3 | 698 | install | no |
 | therubyracer 0.12.3 | 909 | install | no; repository archived ([Update](#update-2026-11-07)) |
 | ffi-yajl 3.0.1 | 934 | install | no; fix proposed ([Update](#update-2026-11-08)) |
@@ -60,7 +60,7 @@ thin needs both lines: thin 2.0.1 with eventmachine pinned still fails in thin's
 
 iconv's fix was merged in January 2026, after its last release, 1.1.1 (December 2025).
 
-**yajl-ruby: upgrade to 1.4.4.** It was released on 2026-12-02. Its C extension is byte-for-byte the code at commit `6501652d`, which we pinned and tested here before the release. `gem "yajl-ruby", "1.4.4"` compiled, loaded and round-tripped a test value with Bundler on 4.1.0-preview1 and on 4.0.7. If you used our earlier git pin, replace it with the release. The maintainer who released it added: "Really everyone should use `json` instead" ([brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233#issuecomment-7361557800)).
+**yajl-ruby: upgrade to 1.4.5.** `gem "yajl-ruby", "1.4.5"`. It was released on 2026-12-21 and fixes a denial-of-service problem in `Yajl::Projector` that affects 1.4.0 to 1.4.4 ([GHSA-mx84-5v77-c55g](https://github.com/brianmario/yajl-ruby/security/advisories/GHSA-mx84-5v77-c55g)). The advisory says apps are affected only if they pass JSON from an untrusted source to `Yajl::Projector`. The Ruby 4.1 build fix first shipped in 1.4.4, on 2026-12-02, and 1.4.4 is the version we tested: it compiled, loaded and round-tripped a test value with Bundler on 4.1.0-preview1 and on 4.0.7. We have not installed or run 1.4.5 ([Update](#update-2026-12-22)). If you used our earlier git pin to commit `6501652d`, replace it with 1.4.5 too: 1.4.4's C extension is byte-for-byte the code at that commit. The maintainer who released 1.4.4 added: "Really everyone should use `json` instead" ([brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233#issuecomment-7361557800)).
 
 **panko_serializer: upgrade to 1.0.0.** It was released on 2026-11-06 and no longer has a C extension. `gem "panko_serializer", "1.0.0"` installed, loaded and serialized a test object with Bundler on 4.1.0-preview1 and on 4.0.7. It is a new major version, so read its [release notes](https://github.com/yosiat/panko_serializer/releases/tag/v1.0.0) before you upgrade. If you used our earlier git pin to commit `9267e19d`, replace it with the release.
 
@@ -169,6 +169,8 @@ As of 2026-11-08 none of the four is merged, so the "no" in the table still desc
 
 ## Update, 2026-12-05
 
+**Superseded on 2026-12-22:** use yajl-ruby 1.4.5, not 1.4.4 ([Update](#update-2026-12-22)). The test results below still stand for 1.4.4.
+
 yajl-ruby released 1.4.4 on 2026-12-02 and closed the release request, [brianmario/yajl-ruby#233](https://github.com/brianmario/yajl-ruby/issues/233). Compared with our pin at `6501652d`, tag `1.4.4` changes only CI settings and the version number. In the gem from rubygems.org, `ext/` is identical to that commit and contains none of the removed names. On the same two images, with Bundler, 1.4.4 compiled, loaded and round-tripped a small hash on 4.1.0-preview1 and on 4.0.7, and its shared object has no undefined symbol from our list of removed names; 1.4.3, built on 4.0.7, has one, `rb_data_object_zalloc` ([`reproduce/src/yajl_ruby_1_4_4.sh`](reproduce/src/yajl_ruby_1_4_4.sh)).
 
 Of the 21 gems, three are now fixed but not released (eventmachine, thin, iconv) and three have released fixes (cbor, panko_serializer, yajl-ruby). On 2026-12-05 none of the other 15 had a release newer than the one we tested. The table above still shows what we measured on 2026-10-21, with the fix column brought up to date.
@@ -202,6 +204,14 @@ What this means for the change we proposed: it touches only the two lines above,
 ## Correction, 2026-12-19
 
 Earlier on 2026-12-19 this note said, in "What to do" and in the update above, that numo-narray-alt is a fork whose README says its module, class and method names are unchanged, "making it a drop-in replacement", and that "The usage is exactly the same as Numo::NArray". Both quotes are accurate, but we left out that the same release's changelog lists breaking changes. [The changelog for 0.12.1](https://github.com/yoshoku/numo-narray-alt/blob/v0.12.1/CHANGELOG.md) says that since 0.12.0, `Numo::RObject.from_string`, `#to_string` and `#store_binary` are undefined, and integer `**` with a negative integer exponent raises `Numo::NArray::ValueError`, and that 0.10.0 changed how `NARRAY_VERSION_CODE` is computed, which matters to C extensions that read it. We have added these to both places. We read the changelog and did not run these changes, so test your own code before you switch.
+
+## Update, 2026-12-22
+
+yajl-ruby released 1.4.5 on 2026-12-21. Use it instead of 1.4.4, which this note had recommended since 2026-12-05.
+
+**The security problem.** The project's advisory, [GHSA-mx84-5v77-c55g](https://github.com/brianmario/yajl-ruby/security/advisories/GHSA-mx84-5v77-c55g), is rated high. It says that malformed or deeply nested JSON can crash or hang the Ruby process through `Yajl::Projector` in 1.4.0 to 1.4.4. That range includes 1.4.3, the version in the table. Apps are affected only if they pass JSON from an untrusted source to `Yajl::Projector`; the advisory says `Yajl::Parser`, `Yajl.load` and `Yajl::Encoder` are not affected. If you cannot upgrade yet, it says not to pass untrusted JSON to `Yajl::Projector`.
+
+**Ruby 4.1.** Our results do not change: 1.4.4 is the version we installed and ran on both previews. We have not installed or run 1.4.5 on any Ruby. We only compared the two gem files from rubygems.org. In `ext/`, one file differs, `yajl_ext.c`, and none of the names in our list of removed APIs ([`reproduce/data/removed.txt`](reproduce/data/removed.txt)) appears in 1.4.5's `ext/`. That is a reading of the source, not a build test.
 
 More dated breaking changes across languages and platforms, with a weekly email: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
 
