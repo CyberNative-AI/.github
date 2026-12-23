@@ -62,6 +62,7 @@ openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null
 
 What the command does not tell you:
 
+- **The issuer's key, when only entry 0 appears.** Entry 0 on its own does not show what type of key its issuer uses. The wrapper can still print "no P-256 CA key in the served chain", but that result is inconclusive, not a pass. Give your CA the issuer name on entry 0's `i:` line and ask what type of key that issuer uses.
 - **Only the chain your server sends.** The trust store's own copy of a root is not in it. Cross-signed roots a server sends are, and the check reads them. For chains that lead to the Chrome Root Store, Chrome's change [covers roots and intermediates](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o), so ask your CA about any root your server does not send.
 - **Other certificates on the same host.** Each run checks the chain the server sends on one connection. On 23 December, example.org sent a P-256 CA to our normal connection and none to a connection that offered only RSA signatures. A clean result does not clear the host's other certificates.
 - **Your own server key.** Chrome also urges operators to move their server keys away from ECDSA P-256. Its announcement gives the 15 March date for CA keys and sets no deadline for server keys.

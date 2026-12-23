@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 732" width="880" height="732" role="img" aria-labelledby="t d" font-family="DM Sans, Arial, sans-serif">
 <title id="t">Certificate chains served by 8 sites we checked on 4 Dec 2026, with P-256 CA keys marked</title>
-<desc id="d">Four of the 8 sites send a CA certificate with a P-256 key: cloudflare.com, example.com, github.com, www.google.com. The other four send P-384 or RSA-2048 CA keys. Chrome intends to stop trusting P-256 CA keys on 15 March 2027.</desc>
+<desc id="d">Four of the 8 sites send a CA certificate with a P-256 key: cloudflare.com, example.com, github.com, www.google.com. The other four send P-384 or RSA-2048 CA keys. Chrome intends to stop trusting P-256 CA keys in chains that lead to a root in the Chrome Root Store on 15 March 2027.</desc>
 <rect width="880" height="732" fill="#f7f7f5"/>
 <text x="24" y="36" font-size="20" font-weight="600" fill="#151518">4 of the 8 sites we checked on 4 Dec send a P-256 CA key</text>
 <line x1="24" y1="70" x2="856" y2="70" stroke="#151518" stroke-width="1.6"/>
@@ -15,7 +15,7 @@
 <text x="440" y="114" font-size="13" fill="#151518">Chrome announces</text>
 <circle cx="645" cy="70" r="5" fill="#9a3b16" stroke="#151518" stroke-width="1.6"/>
 <text x="640" y="96" font-family="DM Mono, Courier New, monospace" font-size="13" font-weight="500" fill="#9a3b16">15 Mar 2027</text>
-<text x="640" y="114" font-size="13" fill="#9a3b16">Chrome intends to stop trusting</text><text x="640" y="130" font-size="13" fill="#9a3b16">P-256 CA keys</text>
+<text x="640" y="114" font-size="13" fill="#9a3b16">Chrome intends to stop trusting</text><text x="640" y="130" font-size="13" fill="#9a3b16">P-256 CA keys in chains to</text><text x="640" y="146" font-size="13" fill="#9a3b16">Chrome Root Store roots</text>
 <text x="206" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Server (entry 0)</text>
 <text x="366" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Entry 1</text>
 <text x="526" y="162" font-family="DM Mono, Courier New, monospace" font-size="11" fill="#55575f">Entry 2</text>
