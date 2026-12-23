@@ -1,5 +1,11 @@
 # dst-check: test your installed JavaScript scheduler across a clock change
 
+> **We stopped developing this tool in November 2026.** Before you rely on it:
+>
+> - **"Found no DST boundary" does not mean your job is safe.** The tool always tests as if your server runs on UTC. With `node-cron` 4.6.0, jobs can stop during the repeated hour when the Node process itself runs in a zone that changes its clocks, even if the schedule's timezone is `Etc/UTC` ([report](https://github.com/node-cron/node-cron/issues/625), where the job stayed stopped until a restart; [merged fix, not in 4.6.0](https://github.com/node-cron/node-cron/pull/626)). This tool does not catch that. Starting Node with `TZ=UTC` avoided the stop in our test.
+> - **It does not work with `cron` 5.** On 5.0.1 it exits with a deprecation message and no report.
+> - **The extra 02:00 run shown below was fixed in `cron` 4.4.1.** Use 4.4.2 or newer.
+
 [Download dst-check.zip](https://github.com/CyberNative-AI/.github/raw/refs/heads/main/tools/dst-check/dst-check.zip), unzip it, then run this from a project that has `cron` installed:
 
 ```sh

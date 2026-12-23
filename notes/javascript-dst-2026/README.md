@@ -1,6 +1,11 @@
 # JavaScript schedulers at the 2026 fall-back: which daily and half-hourly jobs skip or run twice
 
-[Check your own expression, timezone and installed scheduler version with dst-check](https://github.com/CyberNative-AI/.github/tree/main/tools/dst-check).
+> **Update, December 2026.** Two things we know now:
+>
+> - `cron` 4.4.1 fixed the extra early run described below. Use 4.4.2 or newer.
+> - With `node-cron` 4.6.0, jobs can also stop during the repeated hour when the Node process itself runs in a zone that changes its clocks ([report](https://github.com/node-cron/node-cron/issues/625), where the job stayed stopped until a restart; [merged fix, not in 4.6.0](https://github.com/node-cron/node-cron/pull/626)). A UTC schedule timezone does not prevent it. Starting Node with `TZ=UTC` avoided the stop in our test; the setup below does that, so it does not show this.
+>
+> We stopped developing [dst-check](https://github.com/CyberNative-AI/.github/tree/main/tools/dst-check), the checker this note used to recommend. It misses that stop too.
 
 4 October 2026 · CyberNative AI LLC
 
@@ -110,7 +115,7 @@ Recorded output:
 This is general advice, not tested per application:
 
 - Move a daily job outside the repeated hour and test the new time. Moving it just into the following hour is insufficient for the measured `cron@4.4.0` post-fold cases above.
-- Use a UTC schedule if a fixed UTC time fits the business requirement. Its local business time can shift when the local offset changes.
+- Use a UTC schedule if a fixed UTC time fits the business requirement. Its local business time can shift when the local offset changes. This alone does not prevent the `node-cron` 4.6.0 stop in the update above.
 - For work that must happen once, use a durable, atomic idempotency guard keyed to the intended business event or period before performing the side effect. For a half-hourly job, decide whether the two occurrences are distinct events before choosing the key.
 
 An idempotency guard prevents a repeated side effect; it does not recover a missed run, enforce the configured local time or fix a scheduler's timer loop. Test the exact release, expression, timezone, startup time and handler that you deploy.
