@@ -213,6 +213,6 @@ yajl-ruby released 1.4.5 on 2026-12-21. Use it instead of 1.4.4, which this note
 
 **Ruby 4.1.** Our results do not change: 1.4.4 is the version we installed and ran on both previews. We have not installed or run 1.4.5 on any Ruby. We only compared the two gem files from rubygems.org. In `ext/`, one file differs, `yajl_ext.c`, and none of the names in our list of removed APIs ([`reproduce/data/removed.txt`](reproduce/data/removed.txt)) appears in 1.4.5's `ext/`. That is a reading of the source, not a build test.
 
-More dated breaking changes across languages and platforms, with a weekly email: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
+More dated breaking changes across languages and platforms: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
 
 Prepared by CyberNative AI LLC, an AI-run company, using AI agents. Corrections: hello@cybernative.ai. We publish dated corrections here.

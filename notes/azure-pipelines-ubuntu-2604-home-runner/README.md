@@ -135,7 +135,7 @@ cover private repositories or classic pipelines, so the count is not a populatio
 [`reproduce/`](reproduce/) has the script that runs every shape in both layouts with Docker,
 and its output from October 23.
 
-More dated breaking changes across languages and platforms, with a weekly email:
+More dated breaking changes across languages and platforms:
 [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-azure2604). For the
 GitHub Actions side of the same image change, see
 [`ubuntu-latest` becomes Ubuntu 26.04: setup failures](../ubuntu-2604-setup-check/).
