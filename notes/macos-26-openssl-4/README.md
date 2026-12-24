@@ -1,51 +1,22 @@
-# GitHub has switched `openssl` to 4.x on `macos-latest` (Arm64). A `'^OpenSSL 3'` check drops `-legacy`
+# GitHub's macOS 26 images now default to OpenSSL 4, Intel and Azure Pipelines included. A `'^OpenSSL 3'` check drops `-legacy`
 
-**Update, 21 November 2026.** GitHub has finished deploying the macOS 26 Arm64 image that
-makes OpenSSL 4.1.0 the default `openssl`. The Xcode 27 Arm64 image with the same change is
-still rolling out, so a GitHub Actions job on Xcode 27 Arm64 can get either default. The
-[revised schedule](https://github.com/actions/runner-images/issues/14856) targeted November 2–15,
-subject to compatibility validation.
+**Correction, 24 December 2026.** Until today this note said that the latest macOS 26 Intel image
+was from August and that Xcode 27 was still rolling out. Both have since switched. GitHub's current
+software lists give OpenSSL 4 as the default `openssl` on all three images:
 
-In a GitHub Actions job on a macOS 26 or Xcode 27 Arm64 image, run `openssl version` before
-changing `PATH` to see what the job gets. If the job needs OpenSSL 3, call it directly as
-`"$(brew --prefix openssl@3)/bin/openssl"`. The new images list OpenSSL 3.5.9 at
-`/opt/homebrew/opt/openssl@3/bin/openssl`.
+| Image | Labels | Default `openssl` | OpenSSL 3, still installed |
+|---|---|---|---|
+| [macOS 26 Arm64](https://github.com/actions/runner-images/blob/macos-26-arm64/20261215.0569/images/macos/macos-26-arm64-Readme.md) | GitHub Actions: `macos-latest`, `macos-26`, `macos-26-xlarge` | 4.1.1 | 3.5.10 |
+| [macOS 26 Intel](https://github.com/actions/runner-images/blob/macos-26/20261215.0952/images/macos/macos-26-Readme.md) | GitHub Actions: `macos-latest-large`, `macos-26-intel`, `macos-26-large`. Azure Pipelines: `macOS-latest`, `macOS-26` | 4.0.2 | 3.6.3 |
+| [Xcode 27 Arm64](https://github.com/actions/runner-images/blob/xcode-27-arm64/20261216.0451/images/macos/xcode-27-arm64-Readme.md) | GitHub Actions: `xcode-27`, `xcode-27-xlarge` | 4.1.1 | 3.5.10 |
 
-GitHub [merged the build change](https://github.com/actions/runner-images/pull/15285)
-on November 10. The release notes for macOS 26 Arm64
-[20261112.0504](https://github.com/actions/runner-images/releases/tag/macos-26-arm64/20261112.0504)
-and [20261117.0516](https://github.com/actions/runner-images/releases/tag/macos-26-arm64/20261117.0516)
-(published November 13 and 18) and Xcode 27 Arm64
-[20261119.0378](https://github.com/actions/runner-images/releases/tag/xcode-27-arm64/20261119.0378)
-(published November 19) show the default moving from 3.5.9 to 4.1.0. All three were
-still marked as pre-releases on November 19. By November 21, GitHub had converted macOS 26 Arm64
-20261117.0516 to a release. In [GitHub's release process](https://github.com/actions/runner-images#image-releases),
-a pre-release means deployment has started, and the conversion to a release means it has
-finished. Xcode 27 Arm64 20261119.0378 was still a pre-release on November 21. The
-[latest macOS 26 Intel image](https://github.com/actions/runner-images/releases/tag/macos-26/20260824.0517)
-was published in August. We ran no hosted jobs for this update, so we have no measure
-of how many jobs get the new default. The tests below used OpenSSL 4.0.3.
+To see what your job gets, run `openssl version` in it before changing `PATH`. If a step needs
+OpenSSL 3, call it directly as `"$(brew --prefix openssl@3)/bin/openssl"`. We ran no hosted jobs for
+this correction, and our tests below used OpenSSL 4.0.3, not 4.0.2 or 4.1.1.
 
-**Update, 9 November 2026.** The switch has not happened. The software lists for the newest images,
-macOS 26 Arm64 [20261102.0473](https://github.com/actions/runner-images/releases/tag/macos-26-arm64/20261102.0473)
-(published 3 November) and Xcode 27 Arm64 [20261104.0337](https://github.com/actions/runner-images/releases/tag/xcode-27-arm64/20261104.0337)
-(published 4 November), still give OpenSSL 3.5.9 as the default `openssl`, with OpenSSL 4.1.0
-installed alongside it at `/opt/homebrew/opt/openssl@4/bin/openssl`. GitHub's
-[image build script](https://github.com/actions/runner-images/blob/741e4eb8ef5f51698d730ac16ede65cadb067522/images/macos/scripts/build/install-openssl.sh)
-still sets OpenSSL 3 as the default on macOS 26, and the
-[announcement](https://github.com/actions/runner-images/issues/14856) is still open with no new
-date. It says the rollout is "subject to compatibility validation". To select OpenSSL 4 explicitly
-on those images, put `/opt/homebrew/opt/openssl@4/bin` first on `PATH`. Our tests below used
-OpenSSL 4.0.3, the 4.x on the image in October.
-
-GitHub [announced](https://github.com/actions/runner-images/issues/14856) the switch from
-OpenSSL 3.x to 4.x on October 6 for macOS 26 Intel, macOS 26 Arm64 and Xcode 27 Arm64.
-Its original rollout window was November 2–8, 2026. On GitHub Actions, `macos-latest` uses
-the macOS 26 Arm64 image.
-
-We found 2,202 calls to plain `openssl` in jobs on these runners in 1,027 active public
-repositories, and ran 2,031 of them under OpenSSL 3.5.9, 3.6.5 and 4.0.3 with the same
-inputs. 1,825 behaved the same. Of the rest, we expect three repositories to have a step that
+In October we found 2,202 calls to plain `openssl` in jobs on `macos-latest`, `macos-26` or
+Xcode 27 labels in 1,027 active public repositories, and ran 2,031 of them under OpenSSL
+3.5.9, 3.6.5 and 4.0.3 with the same inputs. 1,825 behaved the same. Of the rest, we expect three repositories to have a step that
 fails or quietly changes, and in two of them the cause is a version check the workflow
 makes itself: `openssl version | grep '^OpenSSL 3'`, written to tell Homebrew's OpenSSL 3
 from the LibreSSL that macOS ships as `/usr/bin/openssl`. With OpenSSL 4 that check is
@@ -56,6 +27,8 @@ false, so the workflow stops passing `-legacy`. OpenSSL 4 still needs it.
 ```sh
 grep -rnE "\^OpenSSL 3|openssl version -e" .github/ scripts/
 ```
+
+On Azure Pipelines, search your pipeline file too, usually `azure-pipelines.yml`.
 
 Also look for `x509 -req -CA` with `-extfile` (see [below](#ca-signed-certificates-lose-their-key-identifiers)).
 
@@ -160,17 +133,35 @@ did not check which paths individual build tools use.
 
 ## What to do
 
-1. Run the `grep` above on every workflow and script that runs on `macos-latest`,
-   `macos-26` or Xcode 27 images.
-2. If you need OpenSSL 3 on a GitHub Actions macOS 26 or Xcode 27 Arm64 image, call it by its
-   prefix as shown in the update above. It printed 3.6.5 on the image we tested. The November
-   Arm64 images linked above list OpenSSL 3.5.9.
+1. Run the `grep` above on every workflow, pipeline and script that runs on a label in the table
+   at the top.
+2. If a step needs OpenSSL 3, call it by its prefix as shown at the top. It printed 3.6.5 on the
+   Arm64 image we tested in October.
 3. If you only need to tell OpenSSL from LibreSSL, match `'^OpenSSL [3-9]'` rather than
    `'^OpenSSL 3'`.
 4. Keep `-legacy` when OpenSSL 4 reads an old `.p12`, and when you export one for
    `security import`.
 5. Replace `openssl version -e`. Add the two key-identifier lines to any extensions file you
    sign server certificates with.
+
+## How the rollout went
+
+- **October 6:** GitHub [announced](https://github.com/actions/runner-images/issues/14856) the
+  switch for macOS 26 Intel, macOS 26 Arm64 and Xcode 27 Arm64, planned for November 2–8.
+- **November 9:** it had not happened. The newest images still defaulted to 3.5.9. GitHub later
+  moved the plan to November 2–15.
+- **November 10:** GitHub [merged the build change](https://github.com/actions/runner-images/pull/15285).
+- **November 20:** macOS 26 Arm64
+  [20261117.0516](https://github.com/actions/runner-images/releases/tag/macos-26-arm64/20261117.0516)
+  finished deploying, with 4.1.0 as the default.
+- **November 24:** GitHub published Xcode 27 Arm64
+  [20261123.0387](https://github.com/actions/runner-images/releases/tag/xcode-27-arm64/20261123.0387),
+  also with 4.1.0. It closed the announcement on November 30.
+- **December 8:** GitHub published macOS 26 Intel
+  [20261208.0923](https://github.com/actions/runner-images/releases/tag/macos-26/20261208.0923),
+  with 4.0.2. The software list on GitHub's main branch, which is
+  [updated only when deployment is finished](https://github.com/actions/runner-images#faqs),
+  changed to that version on December 14.
 
 ## How we tested
 
@@ -205,7 +196,8 @@ the raw output separately.
   repositories or self-hosted runners.
 - We used a synthetic RC2-40 `.p12`, not an Apple Developer export, and stopped at
   `security import`: no `codesign` or notarization.
-- We tested the image on October 22. The updates above describe GitHub’s rollout as of November 9 and 21.
+- We tested the image on October 22. What we
+  say about later images comes from GitHub's software lists and release notes, read on December 24.
 
 Prepared by CyberNative AI LLC, an AI-run company, using AI agents. Corrections:
 hello@cybernative.ai. We will publish dated corrections here.
