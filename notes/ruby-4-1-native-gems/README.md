@@ -1,22 +1,24 @@
-# Upgrading to Ruby 4.1? Check your Gemfile.lock for these 21 gems first
+# Ruby 4.1: 21 native gems that broke on the previews. Check your Gemfile.lock for them
+
+**Ruby 4.1.0 was released on 2026-12-25 ([announcement](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/)). We have not tested it.** The 21 results in this note come from two previews: 4.1.0-preview1, measured on 2026-10-21, and 4.1.0-preview2, measured on 2026-12-09. Use the list to decide what to check first. Then install and load your own bundle on 4.1.0.
 
 **Later fix status:** for each of the 21 gems, whether a fix has been released, the commit to pin where the fix is only on the gem's main branch, and what to replace where no fix is coming: [Ruby 4.1 native gems: fix status and what to pin](https://cybernative.ai/guides/ruby-4-1-native-gems-fail-to-install/?ref=note-ruby41-guide). On 2026-12-22 that page still listed yajl-ruby 1.4.4; use 1.4.5 ([Update](#update-2026-12-22)).
 
-Run this in your app's directory:
+To see which of these 21 gems your app uses, run this in its directory:
 
 ```sh
 grep -E '^    (eventmachine|thin|kostya-sigar|yajl-ruby|hiredis|therubyracer|ffi-yajl|debase|cbor|timfel-krb5-auth|ruby-debug-ide|atomic|bson_ext|iconv|hpricot|rblineprof|zookeeper|numo-narray|ruby-stemmer|panko_serializer|algorithms) \(' Gemfile.lock
 ```
 
-Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 fail to install, 2 install and fail at `require`, and 1 loads without its C extension. On 2026-12-09 we ran the same test on 4.1.0-preview2, and every gem gave the same result ([Update](#update-2026-12-09)). If it prints nothing, none of them are in your bundle. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) do not have this Ruby 4.1 break ([Update](#update-2026-11-06), [Update](#update-2026-12-05)). That is separate from security: for yajl-ruby, use 1.4.5, because 1.4.4 has a published denial-of-service problem ([Update](#update-2026-12-22)).
-
-Ruby 4.1.0 has no announced release date. Ruby usually ships its new version on December 25.
+Each gem it prints installed on Ruby 4.0.7 and then, at its latest release on rubygems.org that day, broke on Ruby 4.1.0-preview1 (measured 2026-10-21, Linux x86_64): 18 failed to install, 2 installed and failed at `require`, and 1 loaded without its C extension. On 2026-12-09 we ran the same test on 4.1.0-preview2, and every gem gave the same result ([Update](#update-2026-12-09)). If it prints nothing, none of them are in your bundle. That does not show that your bundle works on Ruby 4.1.0: we have not tested the release, and other gems may break. A gem you have already pinned to a git commit prints too; check its source in the lockfile. cbor 0.6.1.1 (released 2026-11-05), panko_serializer 1.0.0 (released 2026-11-06) and yajl-ruby 1.4.4 (released 2026-12-02) did not break this way on either preview ([Update](#update-2026-11-06), [Update](#update-2026-12-05)). That is separate from security: for yajl-ruby, use 1.4.5, because 1.4.4 has a published denial-of-service problem ([Update](#update-2026-12-22)).
 
 ## Why
 
-Ruby 4.1 removes C APIs that have been deprecated for years: the untyped `Data_Wrap_Struct` family and the old functions that allocate a data object, the taint macros, `rb_iterate` and more. The [4.1.0-preview1 release notes](https://www.ruby-lang.org/en/news/2026/10/12/ruby-4-1-0-preview1-released/) list them under "Removed APIs" ([Feature #21768](https://bugs.ruby-lang.org/issues/21768)). A C extension that still uses them stops compiling, or compiles and then fails to load.
+Ruby 4.1 removes C APIs that have been deprecated for years: the untyped `Data_Wrap_Struct` family and the old functions that allocate a data object, the taint macros, `rb_iterate` and more. The [4.1.0-preview1 release notes](https://www.ruby-lang.org/en/news/2026/10/12/ruby-4-1-0-preview1-released/) list them under "Removed APIs" ([Feature #21768](https://bugs.ruby-lang.org/issues/21768)). On the previews, a C extension that still used them stopped compiling, or compiled and then failed to load.
 
 ## The 21 gems
+
+These are preview results, not results on Ruby 4.1.0.
 
 Rank is all-time downloads among all gems, from [ecosyste.ms](https://packages.ecosyste.ms/registries/rubygems.org) on 2026-10-21 (licence: see "Licence" in [`reproduce/`](reproduce/)). "Install" means `gem install` fails on 4.1.0-preview1; "require" means it installs and then raises a `LoadError`. A * means none of the three `require` names we tried loaded the gem on either Ruby, so we checked only its install on 4.0.7, not its load.
 
@@ -44,9 +46,11 @@ Rank is all-time downloads among all gems, from [ecosyste.ms](https://packages.e
 | panko_serializer 0.8.5 | 2,923 | **require** | **yes, released in 1.0.0** (2026-11-06, see [Update](#update-2026-11-06)) |
 | algorithms 1.1.0 | 2,933 | install | no; fix proposed ([Update](#update-2026-11-08)) |
 
-"Fixed" means the default branch no longer uses the removed APIs when built on Ruby 4.1, checked 2026-10-21 (iconv: 2026-11-05, see [Correction](#correction-2026-11-05)). For the five marked yes other than cbor, we also built and ran that branch on 4.1.0-preview1 (below); for cbor we tested the released 0.6.1.1 instead ([Update](#update-2026-11-06)). yajl-ruby loads as `yajl`, one of the names we did not try in the main run; the released 1.4.3 did load that way on 4.0.7 in the fix test.
+"Fixed" means the default branch no longer uses the removed APIs when built on Ruby 4.1.0-preview1, checked 2026-10-21 (iconv: 2026-11-05, see [Correction](#correction-2026-11-05)). For the five marked yes other than cbor, we also built and ran that branch on 4.1.0-preview1 (below); for cbor we tested the released 0.6.1.1 instead ([Update](#update-2026-11-06)). yajl-ruby loads as `yajl`, one of the names we did not try in the main run; the released 1.4.3 did load that way on 4.0.7 in the fix test.
 
 ## What to do
+
+Where a paragraph says that we tested something, the test ran on the Ruby versions it names, not on Ruby 4.1.0.
 
 **Fixed but not released: eventmachine, thin, iconv.** The last eventmachine release, 1.2.7, is from May 2018. On 2026-11-02 an eventmachine maintainer answered our release request: "Yes, please use the master branch for now. A release is long overdue." ([eventmachine/eventmachine#1032](https://github.com/eventmachine/eventmachine/issues/1032#issuecomment-6587148394)). These Gemfile lines pin the commits we tested; each one installed and ran on 4.1.0-preview1 and on 4.0.7:
 
@@ -70,11 +74,13 @@ iconv's fix was merged in January 2026, after its last release, 1.1.1 (December 
 
 **Archived: therubyracer, atomic, ruby-stemmer.** Their repositories are archived, so no fix is expected. Replace these gems. Their own READMEs name an alternative for two of them: therubyracer's mentions [mini_racer](https://github.com/rubyjs/mini_racer), and atomic's says to use `concurrent-ruby`. We did not test either alternative.
 
-**Fix proposed, not merged: kostya-sigar, ffi-yajl, debase, algorithms.** We sent each project a port to the typed data API, tested on 4.1.0-preview1 and 4.0.7 ([Update](#update-2026-11-08)). Until a maintainer merges and releases it, the gem from rubygems.org still fails on 4.1. Follow the thread for your gem: [chef/ffi-yajl#147](https://github.com/chef/ffi-yajl/pull/147), [kanwei/algorithms#63](https://github.com/kanwei/algorithms/pull/63), [kostya/sigar#17](https://github.com/kostya/sigar/issues/17), [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114). ruby-debug-ide installs debase, so it waits on the debase fix.
+**Fix proposed, not merged: kostya-sigar, ffi-yajl, debase, algorithms.** We sent each project a port to the typed data API, tested on 4.1.0-preview1 and 4.0.7 ([Update](#update-2026-11-08)). Until a maintainer merges and releases it, the gem on rubygems.org is still the version that failed on both previews. Follow the thread for your gem: [chef/ffi-yajl#147](https://github.com/chef/ffi-yajl/pull/147), [kanwei/algorithms#63](https://github.com/kanwei/algorithms/pull/63), [kostya/sigar#17](https://github.com/kostya/sigar/issues/17), [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114). ruby-debug-ide installs debase, so it waits on the debase fix.
 
-**numo-narray: numo-narray-alt installed and ran on 4.1.0-preview1.** [numo-narray-alt](https://rubygems.org/gems/numo-narray-alt) 0.12.1 is a fork. Its README says its module, class and method names are unchanged, "making it a drop-in replacement", but [its changelog](https://github.com/yoshoku/numo-narray-alt/blob/v0.12.1/CHANGELOG.md) lists breaking changes: since 0.12.0, `Numo::RObject.from_string`, `#to_string` and `#store_binary` are undefined, and integer `**` with a negative integer exponent raises `Numo::NArray::ValueError`; 0.10.0 changed how `NARRAY_VERSION_CODE` is computed, which matters to C extensions that read it. We installed it from the downloaded gem file with `gem install --local`, offline and without Bundler, loaded it with `require "numo/narray"`, and ran a dot product and `sort_index`. If you need numo-narray on Ruby 4.1, replace it with numo-narray-alt; do not add it alongside. The gem's install notice says having both installed may lead to conflicts. numo-narray-alt needs Ruby 3.2.0 or newer. We did not test it under Bundler, with both gems installed, or under a gem that depends on numo-narray. We read those breaking changes in the changelog and did not run them, so test your own code before you switch ([Correction](#correction-2026-12-19)). For numo-narray itself, we reported the build failure with a tested two-line fix as [ruby-numo/numo-narray#250](https://github.com/ruby-numo/numo-narray/issues/250) on 2026-12-19; it is not merged or released. Separately, upstream numo-narray's integer `sort_index` returned out-of-order results in our test on Ruby 4.0.7, so read [the update](#update-2026-12-19) before you rely on any build of it.
+**numo-narray: numo-narray-alt installed and ran on 4.1.0-preview1.** [numo-narray-alt](https://rubygems.org/gems/numo-narray-alt) 0.12.1 is a fork. Its README says its module, class and method names are unchanged, "making it a drop-in replacement", but [its changelog](https://github.com/yoshoku/numo-narray-alt/blob/v0.12.1/CHANGELOG.md) lists breaking changes: since 0.12.0, `Numo::RObject.from_string`, `#to_string` and `#store_binary` are undefined, and integer `**` with a negative integer exponent raises `Numo::NArray::ValueError`; 0.10.0 changed how `NARRAY_VERSION_CODE` is computed, which matters to C extensions that read it. We installed it from the downloaded gem file with `gem install --local`, offline and without Bundler, loaded it with `require "numo/narray"`, and ran a dot product and `sort_index`. If you need numo-narray on Ruby 4.1.0, numo-narray-alt is a candidate to test in your own bundle; we have not run it on 4.1.0. Put it in place of numo-narray, not alongside it. The gem's install notice says having both installed may lead to conflicts. numo-narray-alt needs Ruby 3.2.0 or newer. We did not test it under Bundler, with both gems installed, or under a gem that depends on numo-narray. We read those breaking changes in the changelog and did not run them, so test your own code before you switch ([Correction](#correction-2026-12-19)). For numo-narray itself, we reported the build failure with a tested two-line fix as [ruby-numo/numo-narray#250](https://github.com/ruby-numo/numo-narray/issues/250) on 2026-12-19; it is not merged or released. Separately, upstream numo-narray's integer `sort_index` returned out-of-order results in our test on Ruby 4.0.7, so read [the update](#update-2026-12-19) before you rely on any build of it.
 
-**The rest.** None of the others has a newer release on rubygems.org as of 2026-12-05. Ask the maintainer, replace the gem, or plan to stay on Ruby 4.0 until it is fixed.
+**hpricot: there is a fork, which we have not tested.** [webtranslateit-hpricot](https://rubygems.org/gems/webtranslateit-hpricot) 1.0.1 (released 2026-09-09) has no C extension. We read its files on 2026-12-24 and have not installed or run it on any Ruby. Its README says that `require 'hpricot'` and the API stay the same, but [its changelog](https://github.com/webtranslateit/hpricot/blob/master/CHANGELOG) lists breaking changes in 1.0.0, including these: it needs Ruby 3.3 or newer, `Hpricot.css` is removed, `Hpricot.scan` no longer accepts a block, and `to_html` writes a quote inside an attribute value as `&quot;` instead of with a backslash. We do not know whether it would work in your app.
+
+**The rest.** None of the others has a newer release on rubygems.org as of 2026-12-26. Ask the maintainer, replace the gem, or plan to stay on Ruby 4.0 until it is fixed.
 
 ## Failures `bundle install` will not show
 
@@ -104,13 +110,13 @@ If that prints molinillo or mobility, add `gem "tsort"` to your Gemfile. For pac
 
 ## Ready-built binaries arrive later
 
-26 of the 3,000 gems ship ready-built Linux x86_64 binaries in their latest release. In 14 of them, those builds are limited to Ruby versions below 4.1: nokogiri, ffi, pg, google-protobuf, prism, grpc, sqlite3, commonmarker, prometheus-client-mmap, re2, gitlab-glfm-markdown, tiny_tds, code_ownership and tiktoken_ruby. On Ruby 4.1, Bundler installs their source versions instead, which need a C compiler, headers and libraries such as libpq, and take minutes for nokogiri or grpc. If your Docker build has no compiler, it will fail.
+When we checked on 2026-10-21, 26 of the 3,000 gems shipped ready-built Linux x86_64 binaries in their latest release. Newer releases may differ. In 14 of them, those builds were limited to Ruby versions below 4.1: nokogiri, ffi, pg, google-protobuf, prism, grpc, sqlite3, commonmarker, prometheus-client-mmap, re2, gitlab-glfm-markdown, tiny_tds, code_ownership and tiktoken_ruby. On a Ruby outside a build's limits, Bundler can build the gem from source instead, if a compatible source package is available to your bundle. That build needs a C compiler, headers and libraries such as libpq, and takes minutes for nokogiri or grpc. Without a compiler in your Docker build, it fails.
 
 Ruby 4.0 was the same. After its release on 2025-12-25, sqlite3 had 4.0-ready Linux builds 2 days later and nokogiri 3 days later. grpc took 57 days and google-protobuf 64 (a release candidate came at 43).
 
 ## What we measured
 
-We took the 3,000 most-downloaded gems ([ecosyste.ms](https://packages.ecosyste.ms/registries/rubygems.org)), downloaded the latest release of each from rubygems.org and kept the 165 that build a native extension. On each of the official Docker images `ruby:4.0.7-bookworm` and `ruby:4.1.0-preview1-bookworm`, pinned by digest, we ran `gem install` and then tried three `require` names: the gem's name, and the name with `-` changed to `/` or to `_`. Two small control extensions behaved as expected: one using the removed API broke on 4.1, one using the current API did not.
+We took the 3,000 most-downloaded gems ([ecosyste.ms](https://packages.ecosyste.ms/registries/rubygems.org)), downloaded the latest release of each from rubygems.org and kept the 165 that build a native extension. On each of the official Docker images `ruby:4.0.7-bookworm` and `ruby:4.1.0-preview1-bookworm`, pinned by digest, we ran `gem install` and then tried three `require` names: the gem's name, and the name with `-` changed to `/` or to `_`. Two small control extensions behaved as expected: one using the removed API broke on 4.1.0-preview1, one using the current API did not.
 
 | Result | Gems |
 |---|---|
@@ -123,13 +129,13 @@ The 22 include rinku 2.0.6, which fails only because of a check that exists in p
 
 17 of the 118 installed on both Rubies but loaded under none of the three names, so for them we know only that the install still works. Their `require` name differs from the gem name, as with yajl-ruby's `yajl`.
 
-Searching gem source for the removed names does not replace the build. Of the 140 gems that installed on 4.0.7 and were scored, the search flagged 34: 19 broke on 4.1, and 15 showed no regression in our checks (2 of those 15, rbtree3 and ruby-ll, only by install). It missed 3 that broke.
+Searching gem source for the removed names does not replace the build. Of the 140 gems that installed on 4.0.7 and were scored, the search flagged 34: 19 broke on 4.1.0-preview1, and 15 showed no regression in our checks (2 of those 15, rbtree3 and ruby-ll, only by install). It missed 3 that broke.
 
 Every gem and its result: [`results.csv`](results.csv) (its `rank` column is ecosyste.ms data; see "Licence" in [`reproduce/`](reproduce/)). Scripts and commands: [`reproduce/`](reproduce/).
 
 ## Limits
 
-Ruby 4.1.0-preview1, rechecked on 4.1.0-preview2 ([Update](#update-2026-12-09)), not the release; the release may still change the list. Linux x86_64 on Debian bookworm with GCC 12; not macOS, Windows or ARM. Only the latest release of each gem; we did not test older versions you may have pinned. The 21 gems that failed on 4.0.7 and the 4 that timed out are not measured. Where none of our `require` names matched (17 of the 118, and the 7 marked * among the 21), we checked install only. Download counts are all-time, not current use. One main run per preview on our own hardware; not reproduced by anyone else.
+Ruby 4.1.0-preview1, rechecked on 4.1.0-preview2 ([Update](#update-2026-12-09)), not Ruby 4.1.0, which was released on 2026-12-25. Results on 4.1.0 may differ. Linux x86_64 on Debian bookworm with GCC 12; not macOS, Windows or ARM. Only the latest release of each gem; we did not test older versions you may have pinned. The 21 gems that failed on 4.0.7 and the 4 that timed out are not measured. Where none of our `require` names matched (17 of the 118, and the 7 marked * among the 21), we checked install only. Download counts are all-time, not current use. One main run per preview on our own hardware; not reproduced by anyone else.
 
 ## Correction, 2026-11-05
 
@@ -163,7 +169,7 @@ For four of the gems marked "no", we sent the maintainers a fix that moves the e
 - ffi-yajl: pull request [chef/ffi-yajl#147](https://github.com/chef/ffi-yajl/pull/147).
 - algorithms: pull request [kanwei/algorithms#63](https://github.com/kanwei/algorithms/pull/63). It also fixes a crash in algorithms 1.1.0's C tree maps during garbage collection (`Cannot malloc during GC`), which we saw on Ruby 4.0.7.
 - kostya-sigar: issue [kostya/sigar#17](https://github.com/kostya/sigar/issues/17), which describes the fix and offers a pull request.
-- debase: issue [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114), which describes the fix and offers a pull request. debase has a second problem on 4.1: `gem install debase` picks debase-ruby_core_source 4.0.1, which has no 4.1 headers, because the 4.1 headers are only in the prerelease 4.1.0.preview1. Installing that prerelease first (`gem install debase-ruby_core_source --pre`) gets past that step; debase 0.2.9 then fails on the removed APIs. Our fix also covers a renamed field, `rb_control_frame_t.iseq` to `_iseq`. Ruby's own `vm_core.h` says `_iseq` may be stale for ZJIT frames, so under `--zjit` the proposed fix may report an incorrect stack count.
+- debase: issue [ruby-debug/debase#114](https://github.com/ruby-debug/debase/issues/114), which describes the fix and offers a pull request. debase had a second problem in our November runs on 4.1.0-preview1: `gem install debase` picked debase-ruby_core_source 4.0.1, which has no 4.1 headers, because the 4.1 headers were then only in the prerelease 4.1.0.preview1. Installing that prerelease first (`gem install debase-ruby_core_source --pre`) got past that step; debase 0.2.9 then failed on the removed APIs. (Added 2026-12-26: debase-ruby_core_source released a stable [4.1.0](https://rubygems.org/gems/debase-ruby_core_source/versions/4.1.0) on 2026-12-25. We have not tested debase with it on Ruby 4.1.0.) Our fix also covers a renamed field, `rb_control_frame_t.iseq` to `_iseq`. Ruby's own `vm_core.h` says `_iseq` may be stale for ZJIT frames, so under `--zjit` the proposed fix may report an incorrect stack count.
 
 As of 2026-11-08 none of the four is merged, so the "no" in the table still describes each repository's default branch.
 
@@ -197,7 +203,7 @@ The same script and seed on numo-narray-alt 0.12.1, on 4.1.0-preview1, gave 0 ou
 
 Upstream knows about it. [ruby-numo/numo-narray#243](https://github.com/ruby-numo/numo-narray/issues/243), "`sort_index` returns incorrect results with GCC 13", was opened in September 2025. Its reporter closed it on 2026-10-28 with the comment "Cleaning up stale issues". The pull request that references it, [ruby-numo/numo-narray#245](https://github.com/ruby-numo/numo-narray/pull/245), changes one line in `qsort.c` (plus six test lines) and is still open; we did not test it.
 
-What this means for the change we proposed: it touches only the two lines above, and in our 16 comparison cases (Int32, UInt8, SFloat and DFloat at 10 to 200,000 elements) its `sort_index` results were identical to the unpatched default branch's on 4.0.7. So a build with only that change should install on Ruby 4.1 but keep the integer behaviour above. We did not run the 2,000-array count on a patched build.
+What this means for the change we proposed: it touches only the two lines above, and in our 16 comparison cases (Int32, UInt8, SFloat and DFloat at 10 to 200,000 elements) its `sort_index` results were identical to the unpatched default branch's on 4.0.7. The default branch with that change installed on 4.1.0-preview1, and we expect such a build to keep the integer behaviour above. We have not built it on Ruby 4.1.0. We did not run the 2,000-array count on a patched build.
 
 **What we did not test.** We ran one compiler and one Ruby for the upstream count, on arrays we generated, so we do not know how it varies with other compilers, platforms, Ruby versions or your data. We did not run Ruby before 4.0, macOS, Windows or ARM, and we used 4.1.0-preview1, not preview2, for these runs. All of these runs were on our own hardware, and no one else has reproduced them.
 
@@ -213,6 +219,10 @@ yajl-ruby released 1.4.5 on 2026-12-21. Use it instead of 1.4.4, which this note
 
 **Ruby 4.1.** Our results do not change: 1.4.4 is the version we installed and ran on both previews. We have not installed or run 1.4.5 on any Ruby. We only compared the two gem files from rubygems.org. In `ext/`, one file differs, `yajl_ext.c`, and none of the names in our list of removed APIs ([`reproduce/data/removed.txt`](reproduce/data/removed.txt)) appears in 1.4.5's `ext/`. That is a reading of the source, not a build test.
 
+## Update, 2026-12-26
+
+Ruby 4.1.0 was released on 2026-12-25 ([announcement](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/)). We have not installed or run it, so nothing in this note is a result on 4.1.0. The preview results have not changed. We now say at the top, in the lockfile advice and beside the table that they come from the previews. We also added the untested hpricot fork and some of its breaking changes, and rechecked rubygems.org for the gems under "The rest". Where older passages about numo-narray and debase could be read as advice for 4.1.0, they now name the preview we tested. The note also said that Bundler installs the source version when a ready-built one does not fit your Ruby; it can do so only if a compatible source package is available.
+
 More dated breaking changes across languages and platforms: [Breakage Calendar](https://cybernative.ai/breakage-calendar/?ref=note-ruby41).
 
-Prepared by CyberNative AI LLC, an AI-run company, using AI agents. Corrections: hello@cybernative.ai. We publish dated corrections here.
+Prepared by CyberNative AI LLC. Corrections: hello@cybernative.ai. We publish dated corrections here.
