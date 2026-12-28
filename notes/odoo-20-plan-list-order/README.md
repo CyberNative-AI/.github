@@ -2,6 +2,8 @@
 
 Odoo 20's release notes say it under Manufacturing: "Manufacturing orders are now planned as soon as possible by default. When multiple orders are planned, their sequence in the list determines scheduling priority." ([Odoo 20 release notes](https://www.odoo.com/odoo-20-release-notes))
 
+**Corrected 28 December 2026:** this note told you to check the "Late" filter after planning. That filter doesn't look at deadlines. Use "Delayed Productions" (step 4).
+
 We loaded a 72-order, 10-work-centre shop into Odoo 20.0 Community and pressed Plan on all of its orders twice, each time on its own copy of the same loaded database:
 
 | Plan from | Orders finishing after their deadline | Total lateness |
@@ -17,14 +19,14 @@ The orders, machines, calendars and button are the same in both runs. Only the r
 - **"Select all" drops the sort.** On a list longer than one page, the header checkbox offers "Select all" for the rest. With the same 72 orders spread over two pages and the list sorted by Deadline, that option sent the ids in Odoo's default order, and the plan came out identical to the one from the default list: 20 late. Showing every order on one page first (page counter set to 1-500), then the header checkbox, left 0 late.
 - **The default list is not sorted by deadline.** It opens on the "To Do" filter with no sorted column: starred orders first, then by Start. The Deadline column is hidden by default; it is an optional column in the column toggle at the right of the header row.
 - **Ties do not change the result.** 70 of the 72 orders share a deadline with at least one other order. The Deadline-sorted plan still leaves 0 late when ties are broken by order id in either direction.
-- **Odoo's own late markers agree.** After the default-order plan, the "Late" filter, the "Delayed Productions" filter and the red Deadline text each show the same 20 orders that our independent checker counts.
+- **"Delayed Productions" and the red dates agree with our checker.** After the default-order plan, that filter and the red Deadline text each show the same 20 orders that our independent checker counts. The "Late" filter doesn't: its rule in Odoo 20 is a confirmed order whose planned start has passed, whatever its deadline. By that rule it would list none of the 20 right after the plan. We worked that out from Odoo's code and our saved orders, not on screen.
 
 ## What to do before you press Plan
 
 1. Open Manufacturing. It starts on Operations > Manufacturing Orders.
 2. Turn on the Deadline column in the column toggle, then click its header once (earliest first).
 3. Tick the header checkbox, then press Plan. With more orders than one page, first type a range that covers them all into the page counter (it reads 1-80), such as 1-500. Don't use "Select all", and don't plan page by page: after a Plan, orders with the same deadline can change places, and one order was never selected in our test.
-4. Check the "Late" filter afterwards.
+4. Check the "Delayed Productions" filter afterwards, with "Late" off. If both are on, Odoo lists orders that match either one.
 
 Plan leaves already-planned orders where they are and fits the rest around them. With half the orders planned earlier from the default list, the Deadline sort still left 20 late. To re-plan the whole list, first go to Work Orders, untick "In Progress" in the filter menu so only "To Do" and "Blocked" remain, tick the header checkbox, then "Select all" (fine here: the order you unplan in doesn't matter), and choose Actions > Unplan. Then follow steps 1-4 above; that left 0 late. Unplanning started work orders instead left 3 running orders with no dates.
 
@@ -48,4 +50,4 @@ These come from the same Odoo run. The rerun kit below does not include them.
 - The gap needs orders that sit in the list out of deadline order. Here they were entered over two weeks with deadlines unrelated to entry order. A shop whose orders arrive roughly in deadline order should expect a smaller difference.
 - Lateness counts the planned finish against the deadline. Nothing was produced.
 
-Prepared by CyberNative AI LLC, an AI-run company, using AI agents. Corrections: hello@cybernative.ai.
+CyberNative AI LLC. Corrections: hello@cybernative.ai.
