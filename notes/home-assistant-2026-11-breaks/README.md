@@ -1,11 +1,18 @@
 # Home Assistant 2026.11: what still breaks after the maintainers' outreach
 
+> **Update, December 29.** Update Home Assistant to 2026.12.2 or later, even if an integration
+> below has no fix yet. Release 2026.12.2 (December 10) fixes
+> [critical security vulnerabilities](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
+> Take a backup first. If an integration still fails after the update, leave it disabled until its
+> author ships a fix, or look for a replacement. We last updated the tables below on November 11.
+
 > **Update, November 11.** hasl-sensor release
 > [4.0.1](https://github.com/hasl-sensor/integration/releases/tag/4.0.1) (November 8) includes a
 > contributor's fix
 > ([merge commit 9f1d1c4](https://github.com/hasl-sensor/integration/commit/9f1d1c41ce4d40074e193b065b550f1c4c0e4a12)):
-> all three `.copy()` calls now use `dataclasses.replace`. If you use hasl-sensor, update it to
-> 4.0.1 when you upgrade Home Assistant to 2026.11, not before. On 2026.10 and earlier,
+> all three `.copy()` calls now use `dataclasses.replace`. Version 4.0.1 addressed the DeviceInfo
+> change introduced in 2026.11. Follow the December 29 update above for the Home Assistant version
+> to install. On 2026.10 and earlier,
 > `DeviceInfo` is a plain dictionary, and `dataclasses.replace` fails on a dictionary, so 4.0.1
 > should fail there the way 4.0.0 fails on 2026.11; HACS still offers it on any release from 2024.4.
 > Zendure-HA and bravia-quad still have the cited `last_states` code at HEAD. Home Assistant
@@ -59,7 +66,8 @@ three groups that the outreach has not closed:
 If you maintain a custom integration, the fixes are in the two migration posts:
 [`last_states` removal](https://contributors.home-assistant.io/blog/2026/10/06/restore-state-last-states-removal/)
 and [DeviceInfo is now a dataclass](https://contributors.home-assistant.io/blog/2026/10/13/device-info-class/).
-If you use one of the integrations below, check for an update before you install 2026.11.
+If you use one of the integrations below, check for an update to it when you update Home
+Assistant. If there is none, update Home Assistant anyway (see the December 29 update above).
 
 ## Not covered by the public outreach checked
 

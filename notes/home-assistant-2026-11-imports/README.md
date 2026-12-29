@@ -1,5 +1,11 @@
 # Home Assistant 2026.11: "cannot import name" errors in custom integrations, and compatible imports
 
+> **Update, December 29.** Update Home Assistant to 2026.12.2 or later, even if an integration
+> below has no fix yet. Release 2026.12.2 (December 10) fixes
+> [critical security vulnerabilities](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
+> Take a backup first. If an integration still fails after the update, leave it disabled until its
+> author ships a fix, or look for a replacement. We last updated the tables below on November 4.
+
 > **Update, November 4.** Since October 28, 21 more listed integrations have changed the
 > import, 20 of them in a release (among them flightradar24 v2.4.1, from our pull request,
 > home-connect-hass 1.5.0 and climate_group_helper 1.17.0); ha-unifi-insights has changed it
@@ -56,7 +62,8 @@ listed further down.
 For most removed imports below, the replacement is one import line. The event import needs
 the compatibility fallback shown below, and we have not checked a replacement for
 `DATA_ZONE_STORAGE_COLLECTION`. If you use one of these integrations, check for an update
-before you install the 2026.11 beta.
+to it when you update Home Assistant. If there is none, update Home Assistant anyway (see the
+December 29 update above).
 
 ## What you will see
 
